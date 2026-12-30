@@ -9,7 +9,7 @@ These projects complement my professional IT operations experience with independ
 | [CIPHER](cipher.md) | AI-assisted Red Team research specialist |
 | [PARTIGIANO](partigiano.md) | Security management framework · Governance and scope validation |
 | [Fridge Buddy AI](fridge-buddy-ai.md) | AI-assisted food and recipe application · [FridgeCloud](https://fridgecloud.de) |
-| [KEVIN](kevin.md) | Personal AI assistant |
+| [KEVIN](kevin.md) | Multimodal AI companion · Smart home and spatial awareness |
 
 ## CIPHER & PARTIGIANO
 

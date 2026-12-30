@@ -50,7 +50,7 @@ The two assessment reports are training case summaries. They explain observation
 | [CIPHER](labs/projects/cipher.md) | AI-assisted Red Team research specialist |
 | [PARTIGIANO](labs/projects/partigiano.md) | Security management framework · Governance and scope validation |
 | [Fridge Buddy AI](labs/projects/fridge-buddy-ai.md) | AI-powered application development · [FridgeCloud](https://fridgecloud.de) |
-| [KEVIN](labs/projects/kevin.md) | Personal AI assistant project |
+| [KEVIN](labs/projects/kevin.md) | Multimodal AI companion · Smart home and spatial awareness |
 
 [Project overview](labs/projects/README.md)
 
