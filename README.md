@@ -30,6 +30,12 @@ Profile and annual recap snapshot, 30 December 2026. These are platform achievem
 
 The two assessment reports are training case summaries. They explain observations, security implications and recommended controls without publishing credentials, lab solutions or attack procedures.
 
+## Human Factors & Decision Architecture
+
+**Who can put a payment on hold when everyone is waiting for it to clear?** In a fictional quarter-end review, I follow a payment across a shift handover. The case shows how I separate a gap in the approval record from a conclusion about the person handling it.
+
+[Read the quarter-end case study](psychology/08_quarter_end_case_study.md) · [Explore my Verification Bands model](psychology/07_applied_se_scenario_quarter_end.md) · [Human factors overview](psychology/README.md)
+
 ## How I work
 
 | Principle | Practical meaning |
@@ -73,6 +79,7 @@ The two assessment reports are training case summaries. They explain observation
 - [Reports](reports/README.md) — curated assessment case summaries.
 - [Assessment methodology](methodology/assessment-and-reporting.md) — evidence and reporting standards.
 - [Methodology](methodology/README_operational_logic.md) — assessment and defensive reasoning.
+- [Human factors](psychology/README.md) — decision-making, approval controls and research notes.
 - [Philosophy](philosophy/README.md) — systems thinking and evidence discipline.
 - [Labs and projects](labs/README.md) — training material and independent projects.
 - [Meta](meta/README.md) — planning, quality standards and professional development.

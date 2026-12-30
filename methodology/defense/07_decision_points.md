@@ -480,26 +480,11 @@ than artifact-focused awareness metrics.
 
 ---
 
-## Relationship to the Quarter-End Scenario
+## Relationship to the quarter-end case
 
-The quarter-end scenario is one concrete case
-through which these decision points can be observed.
+The [quarter-end case study](../../psychology/08_quarter_end_case_study.md) applies these questions to a fictional payment handover. The decision turns on a single detail. Which revision does the approval cover?
 
-### Upstream Scenario
-
-- `psychology/07_applied_se_scenario_quarter_end.md`  
-  Defines the scenario, Verification Bands,
-  and the progressive reduction of verification capacity.
-
-### Consolidated Case Reading
-
-- `psychology/08_quarter_end_case_study.md`  
-  Preserves the case-based defensive interpretation
-  and its structural lessons.
-
-This file is the abstraction layer between both:
-it extracts reusable defensive logic
-from a specific scenario.
+The [Verification Bands](../../psychology/07_applied_se_scenario_quarter_end.md) are my conceptual labels for discussing possible gaps in verification. They can overlap, and a pending check can be evidence that a control is working. They do not predict how an employee will behave.
 
 ---
 

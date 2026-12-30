@@ -1,67 +1,35 @@
-# Meta Area: The Human as a Conditioned Decision Space
+# Scope and intent
 
-In Offensive Security, the human being is not regarded as a "source of error," but as a dynamic decision system whose behavior is highly dependent on the context in which decisions are made. The psychological attack vector does not originate from the individual traits of a target person, but from the way the decision environment is designed.
+[← Human factors](README.md) · [Portfolio](../README.md)
 
-The hacker operates on a meta-level:
-He does not directly target beliefs, emotions, or personality, but alters the parameters under which cognitive processes take place. These parameters determine whether reflective, controlled cognition or simplified, heuristic decision mechanisms dominate.
+**What would a careful person need in order to make this decision well?**
 
-The central assumption is this:
-Humans do not make consistently rational decisions — they make contextually efficient ones.
-Efficiency here does not mean optimality but the reduction of cognitive cost. The human brain is built to conserve energy. Whenever the situation allows or demands it, analytical depth is sacrificed in favor of quick, sufficiently plausible decisions.
+In operations, a request can be genuine, the work can be urgent and the approval can still be outstanding. I start by separating those three facts. This keeps the review focused on the decision the system asks someone to make.
 
-The psychological attack surface emerges precisely at this transition.
+## Define the unit of review
 
-### Decision as Process, Not as Trait
-A common misconception in security contexts is to attribute poor decisions to individual weaknesses ("careless," "gullible," "incompetent"). This view is analytically useless.
-What matters is not *who* decides, but *under which conditions* decisions are made.
+For the [quarter-end case](08_quarter_end_case_study.md), the unit is one payment release. The review starts when the payment enters the approval queue and ends when an authorized reviewer releases it or records a hold. The employee's personality is outside that scope.
 
-Decisions can be modeled as the result of:
-- Available time 
-- Perceived consequences 
-- Cognitive load 
-- Emotional activation level 
-- Social context 
+| Review question | Evidence I would look for |
+| --- | --- |
+| What should happen? | The applicable approval rule and its version |
+| What could the reviewer see? | The task view and the status of each required check |
+| What choices were available? | Approval, hold and escalation options for that role |
+| What happened? | A dated decision record tied to this version of the request |
+| What remains uncertain? | Missing records, conflicting accounts or incomplete coverage |
 
-These parameters are externally influenceable.
+## Keep three statements separate
 
-The hacker leverages this by constructing situations where:
-- Analysis becomes unattractive or impossible 
-- Simplification appears functional 
-- Shortcuts are perceived as “reasonable” 
+**Observation.** The handover record contains no second approval.
 
-Thus, the decision shifts not in content but in structure.
+**Hypothesis.** The incoming reviewer may have lacked a way to see the approval status. A delayed update could produce the same record.
 
-### The True Attack Vector: Context Control
-Psychological Offensive Security does not operate on the level of arguments, but on the level of environmental framing.
+**Decision.** Under the example policy, the payment stays on hold until the required approval can be confirmed. The cause of the missing entry remains open.
 
-The attacker does not ask: 
-*“How do I convince this person?”* 
-but rather: 
-*“What must the situation look like so that this person convinces themselves?”*
+The distinction matters because a later audit record could change the explanation without changing what the reviewer was justified in doing at the time.
 
-The target system performs the actual error autonomously. 
-The attacker only provides the conditions.
+This approach draws on [NIST's human-centered cybersecurity work](https://www.nist.gov/programs-projects/human-centered-cybersecurity). The payment example and review questions are my own.
 
-This distinction is crucial because it explains why the same person can behave completely differently in varying contexts — without any change in personality or intelligence.
+---
 
-### Contrast with Classical Social Engineering
-Traditional social engineering often focuses on:
-- Deception 
-- Lying 
-- Role imitation 
-
-The approach described here is more fundamental. 
-Deception is optional. 
-Manipulation occurs primarily through cognitive environment design, not through false content.
-
-This makes the approach:
-- Harder to detect 
-- More resilient against awareness training 
-- More reproducible across different targets 
-
-### Transition Point (No Taxonomy Yet)
-Only after defining this meta-space does classification become meaningful. 
-Cognitive biases are not causes but effects that reliably emerge under certain conditions. 
-The taxonomy describes what becomes *visible*, not what is *manipulated*. 
-What is manipulated is the context. 
-What becomes visible are the distortions.
+[Overview](README.md) · [Cognitive biases →](01_cognitive_biases_as_attack_surface.md)

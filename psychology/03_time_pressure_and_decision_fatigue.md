@@ -1,51 +1,29 @@
-# Timing, Stress, and Decision Fatigue (Conceptual Layer)
+# Workload and decision fatigue
 
-Time pressure is not a random stress factor, but a structurally deployable mechanism that shapes human decision processes.
-In Offensive Security, time pressure is not primarily used to induce panic, but to reconfigure cognitive priorities.
+[← Human factors](README.md) · [Portfolio](../README.md)
 
-Under time pressure, decision behavior shifts from reflective evaluation to heuristic execution.
-Not because humans become irrational, but because efficiency is prioritized over accuracy.
+A shorter review time is an observation. It could reflect experience, a clearer task, a heavier queue or a change in what the interface displays. I need additional evidence before attributing it to fatigue.
 
-## Time Pressure as Cognitive Mode Switch
+## What the experiment found
 
-Time pressure acts as a trigger that shifts cognition from controlled, reflective processing to automated, heuristic execution.
-Analytical verification mechanisms are not shut down, but functionally displaced.
+[Zhuo et al.](https://www.ndss-symposium.org/wp-content/uploads/usec2024-24-paper.pdf) studied 26 participants in a laboratory email task. Under heavier workload, participants spent less time reading messages. The researchers found no overall main effect of workload on clicking phishing emails.
 
-The characteristic transition is from:
-- conscious deliberation
-- explicit verification
-- multi-stage risk analysis
+An exploratory follow-up analysis found a difference between task-relevant and unrelated messages under high workload. That result concerns the specific email task. The study did not test payment approvals, measure the Verification Bands or establish that a busy reviewer will skip a check.
 
-to:
-- pattern recognition
-- rule-based execution
-- situation-driven intuition
+## How I apply that distinction
 
-The core change is structural, not emotional.
-The decision system optimizes for continuity of operation rather than correctness of outcome.
+| Concept | Information available in a workflow review | Limit |
+| --- | --- | --- |
+| Workload | Queue size, staffing and concurrent tasks | These describe work conditions, not how demanding the individual found them. |
+| Time pressure | Time remaining before a documented cutoff | A deadline alone cannot establish perceived urgency. |
+| Decision fatigue | A possible explanation for patterns across repeated decisions | Counts and timestamps alone cannot establish a person's cognitive state. |
 
-## Decision Fatigue as Structural Weakening
+## A question for the control owner
 
-Decision Fatigue describes the degradation of cognitive control capacity after repeated decision-making.
-It is not a subjective feeling of exhaustion, but a measurable reduction in self-regulation ability.
+Can a reviewer leave a decision pending when the queue is full, and can the next reviewer see why? That question can be evaluated with synthetic records. It avoids making a claim about anyone's mental state.
 
-In organizational environments, Decision Fatigue typically emerges from:
-- high decision density without recovery phases
-- parallel tasks with competing priorities
-- constant interruptions and context switching
+The [handover note](05_timing_stress_and_context_windows.md) turns this question into a proposed acceptance check.
 
-As self-regulation weakens, heuristic shortcuts become dominant even in situations that would normally trigger scrutiny.
+---
 
-## Decision Cost Rebalancing
-
-Under sustained cognitive load, internal cost calculations shift.
-Effort, time, and social friction are weighted more heavily than abstract risk.
-
-Security-relevant behavior becomes less attractive not because risk is ignored,
-but because the perceived cost of correct behavior exceeds the perceived cost of omission.
-## Key Insights
-
-- Time pressure alters decision strategy, not intelligence.
-- Decision Fatigue is a systemic condition, not an individual failure.
-- Errors emerge from structural overload, not lack of awareness.
-- Defensive measures must address decision environments, not just user intent.
+[← Authority and trust](02_authority_trust_and_role_exploitation.md) · [Team norms →](04_identity_group_and_social_alignment.md)

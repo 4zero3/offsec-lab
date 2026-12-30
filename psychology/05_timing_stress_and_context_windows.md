@@ -1,68 +1,35 @@
-# Timing, Stress, and Context Windows (Operational Layer)
+# Timing, interruptions and handovers
 
-Time pressure is not merely a background condition, but an operationally exploitable context window.
-In Offensive Security, it functions as a mechanism for narrowing verification behavior without overt coercion.
+[← Human factors](README.md) · [Portfolio](../README.md)
 
-Under time pressure, decisions shift toward actions that minimize immediate operational cost.
-This shift is functional, predictable, and repeatable.
+A shift change is a clean test of an approval process. Give the incoming reviewer the record they would normally receive. Can they identify the unresolved check without relying on the previous reviewer's memory?
 
-## Operational Embedding of Time Pressure
+## A handover that preserves the decision
 
-Time pressure is rarely introduced explicitly.
-It is embedded plausibly into existing workflows and organizational rhythms.
+The following example uses a fictional payment record. The fields describe the proposed handover format.
 
-Typical patterns include:
-- time-critical requests (“This needs to be done today.”)
-- escalations shortly before end-of-day or shift change
-- constructed dependencies (“Otherwise the whole process blocks.”)
+| Field | Example entry |
+| --- | --- |
+| Item | Payment Q-17, revision 3 |
+| Current state | On hold |
+| Completed | Business priority confirmed |
+| Outstanding | Independent approval for revision 3 |
+| Owner | Incoming finance reviewer |
+| Release condition | Confirm the required approval against revision 3 in the approval register |
+| If unresolved | Keep the hold and refer the item to the designated duty lead |
 
-The effectiveness lies in plausibility, not intensity.
+## Proposed acceptance check
 
-## Verification as Perceived Disruption
+Start with the same synthetic case in an ordinary review and at a shift change. Ask each reviewer to identify the current revision, the missing evidence, who owns the next decision and whether release is allowed.
 
-The critical effect occurs when:
-- verification is perceived as delay
-- follow-up questions appear inefficient or obstructive
-- correct security behavior feels socially or organizationally inappropriate
+Record any field that required a verbal explanation. If two reviewers reach different conclusions, check the handover wording and the information each was able to see.
 
-The implicit evaluation criterion becomes:
-“Which action allows the process to continue with minimal friction?”
+## What would count as an improvement?
 
-## Interaction of Time Pressure and Authority
+The next reviewer can identify the outstanding approval and preserve the hold. A fully approved comparison item can still proceed. Both outcomes matter because a process that blocks every item would appear safe while preventing legitimate work.
 
-Time pressure amplifies authority effects.
-An authoritative source operating under time constraints produces a double reduction of verification behavior:
+This is a proposed review exercise. No participant results were collected.
 
-- authority legitimizes the instruction
-- time pressure externalizes responsibility
+---
 
-The result is not impulsive behavior, but rule-compliant execution with reduced evaluation depth.
-
-## Sequential Decision Exploitation
-
-Time pressure-based attacks rarely rely on a single request.
-They exploit sequences.
-
-Typical patterns include:
-- short-notice approvals
-- “one last small task” after prolonged interaction
-- follow-on actions after prior compliance
-
-Each prior decision reduces resistance to the next.
-
-## Target Psychodynamics
-
-Under time pressure, internal cost calculations shift:
-- security competes with productivity
-- skepticism competes with cooperation
-- correctness competes with social acceptance
-
-The attack succeeds when correct security behavior is perceived as disproportionately costly.
-
-## Key Insights
-
-- Time pressure is an operational context, not an emotional trigger.
-- Effectiveness increases through sequence, not intensity.
-- Attacks exploit existing stress cycles rather than creating new ones.
-- Defensive countermeasures must interrupt decision sequences, not just single actions.
-
+[← Team norms](04_identity_group_and_social_alignment.md) · [Ethics →](06_ethics_and_operational_boundaries.md)
