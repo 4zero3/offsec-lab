@@ -2,19 +2,46 @@
 
 **IT Operations · Offensive Security · Security Documentation**
 
-My background is in IT operations and system administration. I am extending that experience into penetration testing through practical security labs, technical analysis and structured documentation.
+I come from IT operations and system administration. In security, I want to understand **why a system behaves the way it does** — not just which tool produces a result.
 
-This repository shows how I approach security questions: understand the system, examine the evidence, distinguish assumptions from findings, and identify what should change.
+This portfolio documents my practical learning, technical analysis and the controls that turn security observations into improvements.
 
-[TryHackMe profile — 4zero3](https://tryhackme.com/p/4zero3)
+[TryHackMe · 4zero3](https://tryhackme.com/p/4zero3) · [Selected work](#selected-work) · [Assessment approach](methodology/assessment-and-reporting.md)
+
+---
+
+## Practical security training
+
+| TryHackMe ranking | Rooms completed in 2026 | Longest learning streak | Highest league |
+| :---: | :---: | :---: | :---: |
+| **Top 2%** | **126** | **104 days** | **Platinum** |
+
+Profile and annual recap snapshot, 30 December 2026. These are platform achievements, not professional certifications or client engagements.
 
 ## Selected work
 
-| Document | Focus |
+| Case study | What it demonstrates |
 | --- | --- |
-| [SOC L1 Alert Reporting](labs/thm/machine_name/soc_l1_alert_reporting/README.md) | Evidence, incident timelines and escalation decisions |
-| [SOC Workbooks and Lookups](labs/thm/machine_name/soc_workbooks_and_lookups.md/README.md) | Consistent triage, analyst workflows and reference material |
-| [Detection Principles](methodology/defense/00_detection_principles.md) | Telemetry, signal quality, correlation and detection limitations |
+| [Linux security assessment](reports/linux-security-assessment.md) | Access control, credential hygiene, risk reasoning and remediation |
+| [IIS configuration review](reports/iis-configuration-review.md) | Web exposure, service identity and evidence-based conclusions |
+| [SOC L1 Alert Reporting](labs/thm/machine_name/soc_l1_alert_reporting/README.md) | Evidence, incident timelines and escalation |
+| [SOC Workbooks and Lookups](labs/thm/machine_name/soc_workbooks_and_lookups.md/README.md) | Consistent triage and analytical workflows |
+| [Detection Principles](methodology/defense/00_detection_principles.md) | Telemetry, correlation and detection limitations |
+
+The two assessment reports are training case summaries. They explain observations, security implications and recommended controls without publishing credentials, lab solutions or attack procedures.
+
+## How I work
+
+| Principle | Practical meaning |
+| --- | --- |
+| **Understand the system** | Establish context, authorization and expected behavior. |
+| **Evidence before conclusions** | Distinguish observed facts from hypotheses. |
+| **Minimal impact** | Keep assessment activity within agreed boundaries. |
+| **Root cause over symptom** | Identify the control or design weakness behind an observation. |
+| **Defensive translation** | Explain remediation and how its effectiveness can be checked. |
+| **Kaizen** | Record lessons learned and improve the process. |
+
+[Read my assessment and reporting approach →](methodology/assessment-and-reporting.md)
 
 ## Areas of practice
 
@@ -22,18 +49,16 @@ This repository shows how I approach security questions: understand the system, 
 - Linux and Windows system security
 - Vulnerability assessment and remediation
 - Security monitoring, evidence handling and technical reporting
-- Continuous improvement through practical exercises
+- IT operations, system administration and change coordination
 
-## Working principles
+## Repository guide
 
-1. **Scope first.** Establish permission, boundaries and objectives.
-2. **Evidence over assumptions.** Separate verified observations from hypotheses.
-3. **Minimal impact.** Avoid unnecessary changes to systems and data.
-4. **Report clearly.** Explain the observed issue, its context, limitations and recommended remediation.
-5. **Validate improvements.** Check whether the proposed control addresses the underlying issue.
+- [Reports](reports/README.md) — curated assessment case summaries.
+- [Assessment methodology](methodology/assessment-and-reporting.md) — evidence and reporting standards.
+- [Detection methodology](methodology/defense/00_detection_principles.md) — defensive reasoning.
+- Existing lab notes and earlier methodology drafts remain as working material, not curated portfolio items.
 
-## About this repository
+## Scope and integrity
 
-The repository contains selected learning records and methodological notes. It is an evolving portfolio, not a collection of professional client engagements. Training exercises and incomplete material are distinguished from verified findings. Older entries are being reviewed for clarity, consistency and suitability for public sharing.
+All practical work is intended for authorized environments. This portfolio represents training and self-directed development alongside an IT operations background. It does not claim independent client engagements or unverified certifications. Private operational tooling, confidential data and credentials are excluded from new portfolio material.
 
-All practical work is intended for authorized environments. No private operational tooling, confidential client information or credentials belong in this public repository.
