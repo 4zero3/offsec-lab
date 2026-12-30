@@ -2,17 +2,10 @@
 
 [← Projects](README.md) · [Portfolio](../../README.md)
 
-**AI-assisted security research · Operational component · Private project**
+**AI-assisted Red Team specialist · Private research project**
 
-CIPHER is the operational component of a private security research project. It is designed to work within defined scope, authorization and human oversight.
+CIPHER represents my approach to specialized AI-assisted security expertise: deep technical understanding, critical analysis and evidence-based conclusions. It explores the intersection of Red Team research, structured knowledge and human-guided decision-making.
 
-## Engineering focus
+The project complements [PARTIGIANO](partigiano.md), which provides management and governance. Human authority remains central to the design.
 
-- Structured technical knowledge and evidence
-- Quality and reproducibility
-- Clear separation between operational responsibility and independent review
-- Explicit approval boundaries
-
-## Related project
-
-[PARTIGIANO](partigiano.md) is the management framework responsible for validating scope, constraints and approval boundaries. CIPHER may proceed only after positive validation and the required approval. Final authority remains human. Implementation details and private tooling remain confidential.
+> **Confidential:** Public project teaser only. Further technical details, internal architecture and implementation remain private.

@@ -2,16 +2,10 @@
 
 [← Projects](README.md) · [Portfolio](../../README.md)
 
-**Management framework · Governance, scope validation and approval · Private project**
+**Security management framework · Governance and scope validation · Private project**
 
-PARTIGIANO is the management framework governing [CIPHER](cipher.md). It is responsible for validation of scope, constraints, documentation and approval boundaries. Progress requires positive validation and the required approval; an unresolved or failed validation prevents further work. Final authority remains human.
+PARTIGIANO focuses on the management layer of security research: scope, constraints, evidence validation and formal approval. Its purpose is to ensure that technical expertise remains aligned with defined boundaries and human authority.
 
-## Engineering focus
+It is the governance counterpart to [CIPHER](cipher.md). Positive validation and the required approval are prerequisites for further work.
 
-- Scope and constraint validation
-- Independent review and quality assurance
-- Evidence and documentation integrity
-- Clear separation of responsibilities
-- Explicit approval and human oversight
-
-Private architecture, tooling and operational workflows are not disclosed.
+> **Confidential:** Public project teaser only. Further technical details, internal architecture and implementation remain private.

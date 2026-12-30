@@ -6,13 +6,13 @@ These projects complement my professional IT operations experience with independ
 
 | Project | Role |
 | --- | --- |
-| [CIPHER](cipher.md) | Operational security research |
-| [PARTIGIANO](partigiano.md) | Management framework · Scope validation and approval |
+| [CIPHER](cipher.md) | AI-assisted Red Team research specialist |
+| [PARTIGIANO](partigiano.md) | Security management framework · Governance and scope validation |
 | [Fridge Buddy AI](fridge-buddy-ai.md) | AI-assisted food and recipe application · [FridgeCloud](https://fridgecloud.de) |
 | [KEVIN](kevin.md) | Personal AI assistant |
 
 ## CIPHER & PARTIGIANO
 
-Two related projects with distinct responsibilities: PARTIGIANO is the management framework responsible for validating scope, constraints and approval boundaries; CIPHER is the operational component. Further work is permitted only after successful validation and the required approval. Human authority remains the final boundary. Both implementations are private.
+CIPHER represents specialized Red Team expertise; PARTIGIANO provides management, scope validation and governance. Both projects are designed around clearly defined responsibilities and human authority.
 
-Internal architecture, operational capabilities and private source code are not published here.
+> **Confidential:** Public overview only. Further technical details, architecture and implementation remain private.

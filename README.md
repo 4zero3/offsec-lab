@@ -47,8 +47,8 @@ The two assessment reports are training case summaries. They explain observation
 
 | Project | Portfolio focus |
 | --- | --- |
-| [CIPHER](labs/projects/cipher.md) | Operational security research within approved boundaries |
-| [PARTIGIANO](labs/projects/partigiano.md) | Management framework · Scope validation and approval governance |
+| [CIPHER](labs/projects/cipher.md) | AI-assisted Red Team research specialist |
+| [PARTIGIANO](labs/projects/partigiano.md) | Security management framework · Governance and scope validation |
 | [Fridge Buddy AI](labs/projects/fridge-buddy-ai.md) | AI-powered application development · [FridgeCloud](https://fridgecloud.de) |
 | [KEVIN](labs/projects/kevin.md) | Personal AI assistant project |
 
