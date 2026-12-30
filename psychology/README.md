@@ -36,7 +36,7 @@ The following sources inform the questions above. I use them as background for t
 
 ### Human-centered security
 
-- NIST · [Human-Centered Cybersecurity](https://www.nist.gov/programs-projects/human-centered-cybersecurity) and [ConnectCon 2024 workshop summary, SP 1332](https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.1332.pdf)
+- NIST · [Human-Centered Cybersecurity](https://csrc.nist.gov/projects/human-centered-cybersecurity/about) and [ConnectCon 2024 workshop summary, SP 1332](https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.1332.pdf)
 - ENISA · [Cybersecurity Culture Guidelines — Behavioural Aspects of Cybersecurity](https://www.enisa.europa.eu/sites/default/files/publications/WP2018%20O.3.3.2.%20Review%20of%20Behavioural%20Sciences%20Research%20in%20the%20Field%20of%20Cybersecurity.pdf)
 - UK NCSC · [Cyber security culture principles](https://www.ncsc.gov.uk/collection/cyber-security-culture-principles), [openness and reporting](https://www.ncsc.gov.uk/collection/cyber-security-culture-principles/principle-2) and [organisational phishing defenses](https://www.ncsc.gov.uk/guidance/phishing)
 

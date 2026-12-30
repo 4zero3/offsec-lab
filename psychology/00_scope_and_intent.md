@@ -28,7 +28,7 @@ For the [quarter-end case](08_quarter_end_case_study.md), the unit is one paymen
 
 The distinction matters because a later audit record could change the explanation without changing what the reviewer was justified in doing at the time.
 
-This approach draws on [NIST's human-centered cybersecurity work](https://www.nist.gov/programs-projects/human-centered-cybersecurity). The payment example and review questions are my own.
+This approach draws on [NIST's human-centered cybersecurity work](https://csrc.nist.gov/projects/human-centered-cybersecurity/about). The payment example and review questions are my own.
 
 ---
 
