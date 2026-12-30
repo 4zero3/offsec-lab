@@ -2,7 +2,7 @@
 
 **IT Operations · Offensive Security · Security Documentation**
 
-I come from IT operations and system administration. In security, I want to understand **why a system behaves the way it does** — not just which tool produces a result.
+My professional background is in IT operations, system administration and change coordination. I combine that experience with practical security analysis and independent software development. My focus is **why a system behaves the way it does** — not just which tool produces a result.
 
 This portfolio documents my practical learning, technical analysis and the controls that turn security observations into improvements.
 
@@ -43,6 +43,23 @@ The two assessment reports are training case summaries. They explain observation
 
 [Read my assessment and reporting approach →](methodology/assessment-and-reporting.md)
 
+## Independent projects
+
+| Project | Portfolio focus |
+| --- | --- |
+| [CIPHER](labs/projects/cipher.md) | AI-assisted knowledge management and human-reviewed workflows |
+| [PARTIGIANO](labs/projects/partigiano.md) | Private software engineering and controlled validation |
+| [Fridge Buddy AI](labs/projects/fridge-buddy-ai.md) | Application development and product engineering |
+| [KEVIN](labs/projects/kevin.md) | Personal AI assistant project |
+
+[Project overview](labs/projects/README.md)
+
+## Certification roadmap
+
+**SEC1 → PT1 → OSCP → CRTM**
+
+[Roadmap and status](meta/study_plan_oscp.md) · [Working principles](meta/README.md)
+
 ## Areas of practice
 
 - Web application and network security in controlled learning environments
@@ -56,7 +73,13 @@ The two assessment reports are training case summaries. They explain observation
 - [Reports](reports/README.md) — curated assessment case summaries.
 - [Assessment methodology](methodology/assessment-and-reporting.md) — evidence and reporting standards.
 - [Detection methodology](methodology/defense/00_detection_principles.md) — defensive reasoning.
+- [Labs and projects](labs/README.md) — training material and independent projects.
+- [Meta](meta/README.md) — planning, quality standards and professional development.
 - Existing lab notes and earlier methodology drafts remain as working material, not curated portfolio items.
+
+## Current status
+
+**Actively maintained.** This repository evolves continuously through practical security training, technical assessments and methodological improvements. The HTB area is reserved for future work; methodology and reports are refined as evidence becomes available.
 
 ## Scope and integrity
 
