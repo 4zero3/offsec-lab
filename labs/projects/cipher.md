@@ -15,4 +15,4 @@ CIPHER is the operational component of a private security research project. It i
 
 ## Related project
 
-[PARTIGIANO](partigiano.md) is the independent documentation, validation and approval component. CIPHER requires its approval within the agreed governance boundaries. Final authority remains human. Implementation details and private tooling remain confidential.
+[PARTIGIANO](partigiano.md) is the management framework responsible for validating scope, constraints and approval boundaries. CIPHER may proceed only after positive validation and the required approval. Final authority remains human. Implementation details and private tooling remain confidential.

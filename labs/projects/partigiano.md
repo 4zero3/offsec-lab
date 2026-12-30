@@ -2,12 +2,13 @@
 
 [← Projects](README.md) · [Portfolio](../../README.md)
 
-**Security engineering · Documentation, validation and approval oversight · Private project**
+**Management framework · Governance, scope validation and approval · Private project**
 
-PARTIGIANO is the independent review and approval counterpart to [CIPHER](cipher.md). Its responsibilities include documentation, validation and approval oversight. CIPHER is the operational component; PARTIGIANO provides its approval within defined governance boundaries, with final authority remaining human.
+PARTIGIANO is the management framework governing [CIPHER](cipher.md). It is responsible for validation of scope, constraints, documentation and approval boundaries. Progress requires positive validation and the required approval; an unresolved or failed validation prevents further work. Final authority remains human.
 
 ## Engineering focus
 
+- Scope and constraint validation
 - Independent review and quality assurance
 - Evidence and documentation integrity
 - Clear separation of responsibilities
