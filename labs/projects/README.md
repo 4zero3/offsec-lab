@@ -6,13 +6,13 @@ These projects complement my professional IT operations experience with independ
 
 | Project | Role |
 | --- | --- |
-| [CIPHER](cipher.md) | Knowledge, documentation and validation |
-| [PARTIGIANO](partigiano.md) | CIPHER-dependent execution component |
+| [CIPHER](cipher.md) | Operational security research |
+| [PARTIGIANO](partigiano.md) | Documentation, validation and approval oversight |
 | [Fridge Buddy AI](fridge-buddy-ai.md) | AI-assisted food and recipe application · [FridgeCloud](https://fridgecloud.de) |
 | [KEVIN](kevin.md) | Personal AI assistant |
 
 ## CIPHER & PARTIGIANO
 
-Two related projects with distinct responsibilities: CIPHER focuses on knowledge, documentation and validation; PARTIGIANO is the dependent execution component. The projects are private, with human approval and defined boundaries central to their design.
+Two related projects with distinct responsibilities: PARTIGIANO provides documentation, validation and approval oversight; CIPHER is the operational component and requires the appropriate approval. Human authority remains the final boundary. Both implementations are private.
 
 Internal architecture, operational capabilities and private source code are not published here.

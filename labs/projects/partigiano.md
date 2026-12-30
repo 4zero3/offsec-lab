@@ -2,15 +2,15 @@
 
 [← Projects](README.md) · [Portfolio](../../README.md)
 
-**Security engineering · Execution component · Private project**
+**Security engineering · Documentation, validation and approval oversight · Private project**
 
-PARTIGIANO is the execution-side counterpart to [CIPHER](cipher.md). It depends on CIPHER, which focuses on knowledge, documentation and validation.
+PARTIGIANO is the independent review and approval counterpart to [CIPHER](cipher.md). Its responsibilities include documentation, validation and approval oversight. CIPHER is the operational component; PARTIGIANO provides its approval within defined governance boundaries, with final authority remaining human.
 
 ## Engineering focus
 
+- Independent review and quality assurance
+- Evidence and documentation integrity
 - Clear separation of responsibilities
-- Controlled change and execution within approved boundaries
-- Reproducibility and integrity of project state
-- Migration, testing and validation discipline
+- Explicit approval and human oversight
 
-The project demonstrates the importance of separating technical action from review and authorization. Private architecture, tooling and operational workflows are not disclosed.
+Private architecture, tooling and operational workflows are not disclosed.

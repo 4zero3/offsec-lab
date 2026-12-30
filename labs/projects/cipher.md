@@ -2,17 +2,17 @@
 
 [← Projects](README.md) · [Portfolio](../../README.md)
 
-**AI-assisted security research · Knowledge, documentation & validation · Private project**
+**AI-assisted security research · Operational component · Private project**
 
-CIPHER explores how technical knowledge, evidence and analytical decisions can be documented and reviewed consistently. The emphasis is on provenance, quality of evidence and preserving the distinction between observations, assumptions and validated results.
+CIPHER is the operational component of a private security research project. It is designed to work within defined scope, authorization and human oversight.
 
 ## Engineering focus
 
-- Structured knowledge and technical documentation
-- Traceable evidence and reviewable conclusions
-- Reproducible validation and quality assurance
-- Human control and explicit approval boundaries
+- Structured technical knowledge and evidence
+- Quality and reproducibility
+- Clear separation between operational responsibility and independent review
+- Explicit approval boundaries
 
 ## Related project
 
-[PARTIGIANO](partigiano.md) depends on CIPHER and represents the separate execution component. This division of responsibilities reflects my interest in separating knowledge and validation from implementation. Implementation details and private tooling remain confidential.
+[PARTIGIANO](partigiano.md) is the independent documentation, validation and approval component. CIPHER requires its approval within the agreed governance boundaries. Final authority remains human. Implementation details and private tooling remain confidential.
