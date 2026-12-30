@@ -1,10 +1,16 @@
 # PARTIGIANO
 
-[← Projects](README.md)
+[← Projects](README.md) · [Portfolio](../../README.md)
 
-**Independent software project · Private implementation**
+**Security engineering · Execution component · Private project**
 
-PARTIGIANO is a personal software engineering project. The portfolio focus is controlled development, reproducibility, migration validation and preserving the integrity of project state.
+PARTIGIANO is the execution-side counterpart to [CIPHER](cipher.md). It depends on CIPHER, which focuses on knowledge, documentation and validation.
 
-Its implementation, specific purpose and internal architecture are not disclosed in this repository.
+## Engineering focus
 
+- Clear separation of responsibilities
+- Controlled change and execution within approved boundaries
+- Reproducibility and integrity of project state
+- Migration, testing and validation discipline
+
+The project demonstrates the importance of separating technical action from review and authorization. Private architecture, tooling and operational workflows are not disclosed.

@@ -1,4 +1,6 @@
-# Systems, Not Targets
+# Systems, not targets
+
+[← Philosophy](README.md) · [Portfolio](../README.md)
 
 Targets are entry points. Systems are relationships.
 

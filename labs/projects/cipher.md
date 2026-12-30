@@ -1,10 +1,18 @@
 # CIPHER
 
-[← Projects](README.md)
+[← Projects](README.md) · [Portfolio](../../README.md)
 
-**Independent AI research and development · Private implementation**
+**AI-assisted security research · Knowledge, documentation & validation · Private project**
 
-CIPHER explores AI-assisted knowledge management, structured documentation and human-reviewed decision workflows.
+CIPHER explores how technical knowledge, evidence and analytical decisions can be documented and reviewed consistently. The emphasis is on provenance, quality of evidence and preserving the distinction between observations, assumptions and validated results.
 
-The engineering interests include traceability, quality of evidence, controlled changes and clear approval boundaries. The implementation and internal research material remain private.
+## Engineering focus
 
+- Structured knowledge and technical documentation
+- Traceable evidence and reviewable conclusions
+- Reproducible validation and quality assurance
+- Human control and explicit approval boundaries
+
+## Related project
+
+[PARTIGIANO](partigiano.md) depends on CIPHER and represents the separate execution component. This division of responsibilities reflects my interest in separating knowledge and validation from implementation. Implementation details and private tooling remain confidential.

@@ -1,4 +1,6 @@
-# THM: SOC L1 Alert Reporting
+# SOC L1 alert reporting
+
+[← TryHackMe](../../README.md) · [Portfolio](../../../../README.md)
 
 ## Scope
 
@@ -143,8 +145,8 @@ These scenarios make clear that SOC work is not only technical analysis, but als
 
 This hands-on entry maps primarily to the following repository areas:
 
-- `methodology/defense/03_soc_triage_logic.md`
-- `methodology/defense/04_detection_failures.md`
+- `methodology/defense/05_soc_triage_logic.md`
+- `methodology/defense/06_detection_failures.md`
 
 Its operational value lies not in completing the room itself, but in converting it into reusable structure.
 

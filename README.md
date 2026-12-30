@@ -47,9 +47,9 @@ The two assessment reports are training case summaries. They explain observation
 
 | Project | Portfolio focus |
 | --- | --- |
-| [CIPHER](labs/projects/cipher.md) | AI-assisted knowledge management and human-reviewed workflows |
-| [PARTIGIANO](labs/projects/partigiano.md) | Private software engineering and controlled validation |
-| [Fridge Buddy AI](labs/projects/fridge-buddy-ai.md) | Application development and product engineering |
+| [CIPHER](labs/projects/cipher.md) | Security documentation, knowledge management and validation |
+| [PARTIGIANO](labs/projects/partigiano.md) | CIPHER-dependent execution component for controlled projects |
+| [Fridge Buddy AI](labs/projects/fridge-buddy-ai.md) | AI-powered application development · [FridgeCloud](https://fridgecloud.de) |
 | [KEVIN](labs/projects/kevin.md) | Personal AI assistant project |
 
 [Project overview](labs/projects/README.md)
@@ -72,14 +72,15 @@ The two assessment reports are training case summaries. They explain observation
 
 - [Reports](reports/README.md) — curated assessment case summaries.
 - [Assessment methodology](methodology/assessment-and-reporting.md) — evidence and reporting standards.
-- [Detection methodology](methodology/defense/00_detection_principles.md) — defensive reasoning.
+- [Methodology](methodology/README_operational_logic.md) — assessment and defensive reasoning.
+- [Philosophy](philosophy/README.md) — systems thinking and evidence discipline.
 - [Labs and projects](labs/README.md) — training material and independent projects.
 - [Meta](meta/README.md) — planning, quality standards and professional development.
 - Existing lab notes and earlier methodology drafts remain as working material, not curated portfolio items.
 
 ## Current status
 
-**Actively maintained.** This repository evolves continuously through practical security training, technical assessments and methodological improvements. The HTB area is reserved for future work; methodology and reports are refined as evidence becomes available.
+**Actively maintained.** This repository evolves continuously through practical security training, technical assessments and methodological improvements. Selected lab studies, methodology and reports are refined as evidence becomes available.
 
 ## Scope and integrity
 

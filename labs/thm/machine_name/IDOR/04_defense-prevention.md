@@ -1,6 +1,6 @@
-# 04_defense-prevention.md
+# Defense — prevention
 
-# Defense - Prevention
+[← Case study](README.md) · [TryHackMe studies](../../README.md)
 
 ## Principle
 IDOR is not prevented by making identifiers difficult to guess.

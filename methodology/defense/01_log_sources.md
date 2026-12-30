@@ -1,4 +1,6 @@
-# Defense: Log Sources
+# Log sources
+
+[← Methodology](../README_operational_logic.md) · [Portfolio](../../README.md)
 
 This chapter describes the primary sources of usable telemetry for detection.  
 It follows directly after `00_detection_principles.md` and precedes `02_alert_patterns.md`.

@@ -1,4 +1,6 @@
-# Decision Points
+# Defensive decision points
+
+[← Methodology](../README_operational_logic.md) · [Portfolio](../../README.md)
 
 ## Scope
 

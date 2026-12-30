@@ -1,6 +1,6 @@
-# 05_defense-identification.md
+# Defense — identification
 
-# Defense - Identification
+[← Case study](README.md) · [TryHackMe studies](../../README.md)
 
 ## Goal
 IDOR must be treated as a systematic testing class.
