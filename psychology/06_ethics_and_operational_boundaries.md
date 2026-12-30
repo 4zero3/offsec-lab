@@ -1,52 +1,49 @@
-# Ethics and Operational Boundaries
+# Ethics and operational boundaries
 
-The analysis of psychological attack surfaces serves to explain real attack mechanisms, not to legitimize them.  
-In Offensive Security, ethics is not a moral addition, but an operational necessity.
+[← Human factors](README.md) · [Portfolio](../README.md)
 
+The purpose of this work is to understand where people need better support when making security decisions. Ethics sets the boundaries of the review from the outset.
 
+## Distinction between analysis and manipulation
 
-## Distinction Between Analysis and Manipulation
-The understanding of human decision architecture is value-neutral.  
-Its application is not.
-The boundary is crossed when:
-- insights are used outside a legitimized test or research context  
-- psychological effects are deliberately exploited to harm real persons  
-- transparency, consent, or a valid legal framework are absent  
+The following uses fall outside the boundaries of this work.
+
+- Insights are used without a legitimate mandate.
+- Psychological effects are deliberately exploited to harm real persons.
+- Transparency, consent, or a valid legal framework are absent.
 
 Offensive Security operates exclusively within clearly defined and authorized mandates.
 
+## Operator responsibility
 
-## Operator Responsibility
+The reviewer is responsible for how an exercise affects participants. The following safeguards apply.
 
-The operator is not merely a technical executor, but contextually responsible.  
-Psychological attacks often operate subtly, persistently, and asymmetrically.
-This implies:
-- minimal necessary intervention depth  
-- avoidance of unnecessary escalation  
-- documentation of psychological effects in reporting  
+- The least intrusive method that answers the review question.
+- Avoidance of unnecessary escalation.
+- Documentation of reported effects with personal identifiers removed.
 
-The objective is knowledge gain, not the demonstration of superiority.
+The objective is to learn how the process can better protect the people who use it.
 
+## Limits on the use of psychological insights
 
-## Limits of Psychological Exploitation
+Stop or redesign an exercise if any of the following risks arise.
 
-Not everything possible is operationally meaningful.  
-Psychological techniques lose their value when:
-- they cause reproducible or lasting harm  
-- they undermine long-term trust in security-relevant structures  
-- they distort analytical objectivity  
-Ethics functions here as a stability mechanism.
-## Defensive Feedback
+- Participants may experience harm or distress.
+- The exercise could undermine long-term trust in security processes.
+- The method compromises the objectivity of the review.
 
-Every offensive insight must be defensively translatable.  
-Psychological attack surfaces are only valid if they lead to:
-- improved decision architectures  
-- more robust processes  
-- realistic awareness models  
+## Defensive feedback
 
+Each review should contribute to at least one of the following outcomes.
 
-## Key Insights
-- ethics is an operational boundary, not moral decoration  
-- psychological analysis requires strict contextual discipline  
-- offensive security without boundaries loses analytical value  
-- the goal is structural resilience, not maximum exploitation
+- Clearer decision rights.
+- More robust processes.
+- Realistic training that protects participants.
+
+## Application to this case
+
+The [quarter-end study](08_quarter_end_case_study.md) uses a fictional workflow and synthetic records. No real employees, communications or payment data were used. The exercise evaluates the proposed process. It cannot establish how any individual would behave.
+
+---
+
+[← Handovers](05_timing_stress_and_context_windows.md) · [Verification Bands →](07_applied_se_scenario_quarter_end.md)

@@ -1,4 +1,6 @@
-# Defense: Detection Principles
+# Detection principles
+
+[← Methodology](../README_operational_logic.md) · [Portfolio](../../README.md)
 
 This chapter defines detection not as a single rule, but as the structural ability to make security-relevant activity visible under real conditions.
 

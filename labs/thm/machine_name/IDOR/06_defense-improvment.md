@@ -1,6 +1,6 @@
-# 06_defense-improvement.md
+# Defense — improvement
 
-# Defense - Improvement
+[← Case study](README.md) · [TryHackMe studies](../../README.md)
 
 ## Target State
 The goal is not to patch a single endpoint.

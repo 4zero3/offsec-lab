@@ -1,4 +1,6 @@
-# THM: SOC Workbooks and Lookups
+# SOC workbooks and lookups
+
+[← TryHackMe](../../README.md) · [Portfolio](../../../../README.md)
 
 ## Scope
 
@@ -103,8 +105,8 @@ These structures improve:
 
 This hands-on entry maps primarily to the following repository areas:
 
-- `methodology/defense/03_soc_triage_logic.md`
-- `methodology/defense/04_detection_failures.md`
+- `methodology/defense/05_soc_triage_logic.md`
+- `methodology/defense/06_detection_failures.md`
 
 Its real value lies not in completing the room itself, but in converting its ideas into a durable working model.
 

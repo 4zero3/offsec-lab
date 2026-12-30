@@ -1,40 +1,31 @@
-# Cognitive Biases as Attack Surface
+# Cognitive biases and alternative explanations
 
-Cognitive biases are not the cause of faulty decisions but emergent effects of the context in which decisions are made. 
-They reveal where the decision system is dominated by automatic heuristics and where controlled, reflective cognition recedes. 
-The hacker does not use these effects to judge individuals but to identify vulnerable decision points.
+[← Human factors](README.md) · [Portfolio](../README.md)
 
-### Conditions Under Which Biases Appear
-Cognitive biases occur reliably when certain parameters in the decision context are met:
+When a review starts with “someone trusted the wrong thing,” I ask what evidence would let us distinguish that explanation from a workflow problem.
 
-- **Time pressure:** Accelerates the use of heuristics such as *availability* and *anchoring*. 
-- **Social environments:** Activate conformity and authority biases. 
-- **Stress and information overload:** Reinforce simplifications and shortcut decisions. 
-- **Assumptions and group affiliation:** Favor pattern recognition over analytical evaluation.
+## Test the explanation against the record
 
-### Operational Principle
-Biases are sensors, not levers. 
-They indicate where context manipulations are effective, but the manipulation itself always occurs at the level of situational framing, not within individual cognitive mechanisms.
+The middle column contains hypotheses. Several explanations can fit the same observation.
 
-### Mapping the Biases
-Each bias can be assigned to a parameter of the decision environment:
+| Observation | Possible interpretation | Alternative worth checking |
+| --- | --- | --- |
+| A reviewer cites the original amount after an amendment. | Anchoring on the first figure | The review screen still showed the earlier version. |
+| A team refers to a recent incident while classifying a new one. | Availability bias | The incident led to a formal change in policy. |
+| A note contains only evidence supporting the initial assessment. | Confirmation bias | The form has no field for contradictory evidence. |
+| A request from a senior colleague moves to the front of the queue. | Deference to authority | The queue follows an approved priority rule. |
+| Everyone appears to agree at handover. | Pressure to conform | Objections were recorded in another channel. |
 
-- **Availability Bias →** Emphasis on current or salient information 
-- **Anchoring Bias →** Initial reference points in a scenario 
-- **Confirmation Bias →** Selective presentation of evidence 
-- **Authority Bias →** Explicit or implicit hierarchy cues 
-- **Groupthink →** Peer alignment and normative pressure 
+## What changes the conclusion?
 
-The attacker does not attack the bias directly. 
-Instead, the following factors are deliberately adjusted:
-- Timing 
-- Information flow 
-- Social signals 
-- Cognitive load 
+Take the first example. If the interface displayed the old amount, the team has a concrete display issue to address. If the correct amount was visible, that rules out one explanation. It still leaves several others open.
 
-This creates a decision topology in which errors emerge autonomously.
+For each review, I record the observation, a competing explanation and the evidence that would distinguish them. When the evidence is unavailable, the cause stays open.
 
-### Key Insights
-Cognitive biases are predictable effects, not manipulable traits. 
-The attack surface is contextual, structural, and operational. 
-Mapping the biases reveals *where* and *how* the context must be shaped — not *who* is being targeted.
+## A related design question
+
+[Vance et al.](https://www.usenix.org/conference/soups2019/presentation/vance) studied how responses to repeated routine notifications can carry over to security warnings that look similar. That gives me a reason to compare the actual prompts a reviewer saw. It cannot tell me what a particular reviewer was thinking.
+
+---
+
+[← Scope and intent](00_scope_and_intent.md) · [Authority and trust →](02_authority_trust_and_role_exploitation.md)

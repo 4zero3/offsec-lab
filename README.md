@@ -1,77 +1,95 @@
-# offsec-lab
+# 4zero3 / OffSec Lab
 
-This repository is a working instrument for offensive security on a system level.  
-It does not serve as an exploit collection or a personal learning diary.
+**IT Operations · Offensive Security · Security Documentation**
 
-## Author – Technical Profile
+My professional background is in IT operations, system administration and change coordination. I combine that experience with practical security analysis and independent software development. My focus is **why a system behaves the way it does** — not just which tool produces a result.
 
-- Background: IT operations, systems and network administration  
-- Focus: offensive security with an emphasis on systems, not single exploits  
-- Working style: sequence- and chain-oriented operations, reproducible documentation, exam-ready reporting
+This portfolio documents my practical learning, technical analysis and the controls that turn security observations into improvements.
 
-The goal of this repository is to capture the reasoning and decision architecture behind offensive work.  
-It documents why specific steps are taken and in which order, not which tools were used.
+[TryHackMe · 4zero3](https://tryhackme.com/p/4zero3) · [Selected work](#selected-work) · [Assessment approach](methodology/assessment-and-reporting.md)
 
-## Out of Scope
+---
 
-This repository is not intended as:
+## Practical security training
 
-- a compilation of exploits, one-liners, or copy-paste payloads  
-- a dump of course material, third-party lab walkthroughs, or borrowed writeups  
-- a marketing portfolio or collection of screenshots  
-- a guide for unauthorized attacks, social engineering, or real-world manipulation
+| TryHackMe ranking | Rooms completed in 2026 | Longest learning streak | Highest league |
+| :---: | :---: | :---: | :---: |
+| **Top 2%** | **126** | **104 days** | **Platinum** |
 
-If you are looking for ready-made commands or cheat sheets, this is the wrong place.
+Profile and annual recap snapshot, 30 December 2026. These are platform achievements, not professional certifications or client engagements.
 
-## Purpose
+## Selected work
 
-This repository is intended to provide:
+| Case study | What it demonstrates |
+| --- | --- |
+| [Linux security assessment](reports/linux-security-assessment.md) | Access control, credential hygiene, risk reasoning and remediation |
+| [IIS configuration review](reports/iis-configuration-review.md) | Web exposure, service identity and evidence-based conclusions |
+| [SOC L1 Alert Reporting](labs/thm/machine_name/soc_l1_alert_reporting/README.md) | Evidence, incident timelines and escalation |
+| [SOC Workbooks and Lookups](labs/thm/machine_name/soc_workbooks_and_lookups.md/README.md) | Consistent triage and analytical workflows |
+| [Detection Principles](methodology/defense/00_detection_principles.md) | Telemetry, correlation and detection limitations |
 
-- formalised thinking structures for offensive campaigns  
-- reproducible workflows for exam scenarios and internal red-team style exercises  
-- a clean separation between raw material (`labs/`) and refined output (`reports/`)  
-- a systematic link between technical method, human factors, and defensive translation
+The two assessment reports are training case summaries. They explain observations, security implications and recommended controls without publishing credentials, lab solutions or attack procedures.
 
-The objective is not to maximise volume, but to increase precision.
+## Human Factors & Decision Architecture
 
-## Repository Layout
+**Who can put a payment on hold when everyone is waiting for it to clear?** In a fictional quarter-end review, I follow a payment across a shift handover. The case shows how I separate a gap in the approval record from a conclusion about the person handling it.
 
-- `philosophy/` – threat-model-based framing, systems instead of isolated targets  
-- `methodology/` – offensive and defensive decision logic, operational reasoning, and reusable workflow structure  
-- `labs/` – raw material, room-specific notes, applied observations, and hands-on operational fragments  
-- `psychology/` – human factors, decision architecture, and defensive translation of exploitability under pressure  
-- `meta/` – discipline, study planning, personal rules, and operational constraints  
+[Read the quarter-end case study](psychology/08_quarter_end_case_study.md) · [Explore my Verification Bands model](psychology/07_applied_se_scenario_quarter_end.md) · [Human factors overview](psychology/README.md)
 
-Each directory exists for a specific operational purpose.  
-There are no generic “misc” or “playground” areas.
+## How I work
 
-## Ethical Boundary
+| Principle | Practical meaning |
+| --- | --- |
+| **Understand the system** | Establish context, authorization and expected behavior. |
+| **Evidence before conclusions** | Distinguish observed facts from hypotheses. |
+| **Minimal impact** | Keep assessment activity within agreed boundaries. |
+| **Root cause over symptom** | Identify the control or design weakness behind an observation. |
+| **Defensive translation** | Explain remediation and how its effectiveness can be checked. |
+| **Kaizen** | Record lessons learned and improve the process. |
 
-All content is intended for authorised use only, including:
+[Read my assessment and reporting approach →](methodology/assessment-and-reporting.md)
 
-- internal red teaming and purple team exercises  
-- certification labs and exams under valid terms of service
-- research and structured threat modelling
+## Independent projects
 
-It must not be used for:
+| Project | Portfolio focus |
+| --- | --- |
+| [CIPHER](labs/projects/cipher.md) | AI-assisted Red Team research specialist |
+| [PARTIGIANO](labs/projects/partigiano.md) | Security management framework · Governance and scope validation |
+| [Fridge Buddy AI](labs/projects/fridge-buddy-ai.md) | AI-powered application development · [FridgeCloud](https://fridgecloud.de) |
+| [KEVIN](labs/projects/kevin.md) | Multimodal AI companion · Smart home and spatial awareness |
 
-- attacks without written permission  
-- psychological manipulation of real persons outside an approved scope  
-- activity that violates law, policy, or professional codes of conduct
+[Project overview](labs/projects/README.md)
 
-Every offensive insight captured here must be defensively translatable.  
-If no defensive control, process change, or training pattern can be derived, it does not belong in this repository.
+## Certification roadmap
 
-## Intended Audience
+**SEC1 → PT1 → OSCP → CRTM**
 
-The target readers are practitioners who evaluate reasoning, structure, and reproducibility rather than titles.  
-The repository assumes familiarity with offensive security fundamentals and does not aim to be beginner-friendly documentation.
+[Roadmap and status](meta/study_plan_oscp.md) · [Working principles](meta/README.md)
 
+## Areas of practice
 
-# ⚠ Work in progress – this repository evolves alongside ongoing training and lab work.
-Methodology and meta-framework are defined first; practical labs and reports are added incrementally.
+- Web application and network security in controlled learning environments
+- Linux and Windows system security
+- Vulnerability assessment and remediation
+- Security monitoring, evidence handling and technical reporting
+- IT operations, system administration and change coordination
 
-## Current Status
+## Repository guide
 
-- `labs/htb/` – ⚠ reserved, not meaningfully populated yet
-- `methodology/` – ⚠ still evolving
+- [Reports](reports/README.md) — curated assessment case summaries.
+- [Assessment methodology](methodology/assessment-and-reporting.md) — evidence and reporting standards.
+- [Methodology](methodology/README_operational_logic.md) — assessment and defensive reasoning.
+- [Human factors](psychology/README.md) — decision-making, approval controls and research notes.
+- [Philosophy](philosophy/README.md) — systems thinking and evidence discipline.
+- [Labs and projects](labs/README.md) — training material and independent projects.
+- [Meta](meta/README.md) — planning, quality standards and professional development.
+- Existing lab notes and earlier methodology drafts remain as working material, not curated portfolio items.
+
+## Current status
+
+**Actively maintained.** This repository evolves continuously through practical security training, technical assessments and methodological improvements. Selected lab studies, methodology and reports are refined as evidence becomes available.
+
+## Scope and integrity
+
+All practical work is intended for authorized environments. This portfolio represents training and self-directed development alongside an IT operations background. It does not claim independent client engagements or unverified certifications. Private operational tooling, confidential data and credentials are excluded from new portfolio material.
+

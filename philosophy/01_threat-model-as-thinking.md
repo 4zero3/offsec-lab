@@ -1,4 +1,6 @@
-# Threat Model as Thinking
+# Threat model as thinking
+
+[← Philosophy](README.md) · [Portfolio](../README.md)
 
 We don't touch a system before we model it.
 

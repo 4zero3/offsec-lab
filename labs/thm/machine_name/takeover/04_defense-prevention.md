@@ -1,4 +1,6 @@
-# Defense – Prevention
+# Defense — prevention
+
+[← Case study](README.md) · [TryHackMe studies](../../README.md)
 
 ## Objective
 

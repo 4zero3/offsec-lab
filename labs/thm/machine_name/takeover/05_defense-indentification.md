@@ -1,4 +1,6 @@
-# Defense – Identification
+# Defense — identification
+
+[← Case study](README.md) · [TryHackMe studies](../../README.md)
 
 ## Objective
 
