@@ -4,7 +4,7 @@
 
 **Pre-assessment · Planning · Evidence validation**
 
-This is the public adaptation of the detailed preparation developed before the room. It preserves the twelve assessment objectives and the intended decision logic. It is a reusable reference, not a log claiming that each proposed step was executed.
+This is the public adaptation of the detailed preparation developed before the room. It preserves the twelve assessment objectives, the additional original-message integrity check (ID 00), and the intended decision logic. It is a reusable reference, not a log claiming that each proposed step was executed.
 
 ## 01 · Sprint briefing
 
@@ -18,6 +18,7 @@ Establish what the message claims, what the available evidence actually supports
 
 | ID | Evidence item | Why it matters | Preferred source |
 | :---: | --- | --- | --- |
+| 00 | Original email SHA-256 | Establish evidence integrity before analysis | Local hash of the unmodified EML |
 | 01 | Transfer reference | Associate the message with the claimed transaction | Subject |
 | 02 | Display name | Identify the claimed sender identity | From |
 | 03 | Sender address | Distinguish the address from the display name | From |
@@ -37,13 +38,13 @@ Case-specific answers are deliberately omitted. The actual workflow is documente
 
 ### P0 · Evidence handling
 
-Preserve the original message and its metadata. Record the acquisition context, timestamp and a hash of the original before analysis. Work on a separate copy in an isolated environment, with remote content and active attachments disabled. Use a unique working directory and avoid overwriting existing evidence.
+Preserve the original message and its metadata. Record the acquisition context, timestamp and a hash of the original before analysis. Work on a separate copy in an isolated environment, with remote content and active attachments disabled. Use a unique working directory and avoid overwriting existing evidence. Where appropriate, verify the working copy against the original hash; filesystem read-only permissions are not a substitute for evidence integrity.
 
 For a real incident, maintain provenance and chain of custody according to the organization's evidence-handling policy.
 
 ### P1 · Header analysis (01–04)
 
-Start with the message's visible fields and expanded header view. Use a complete raw-header viewer or a MIME-aware parser if the interface omits a field, or if encoded values and folded headers need interpretation. Preserve the raw representation alongside the interpreted values.
+Start with the message's visible fields and expanded header view. Use Thunderbird's raw message source (`Ctrl+U`), a complete raw-header viewer or a MIME-aware parser if the interface omits a field, or if encoded values and folded headers need interpretation. Preserve the raw representation alongside the interpreted values.
 
 A display name or From address is a claim, not proof of identity. Differences between From, Reply-To and Return-Path can be relevant, but legitimate mail services can also produce differences.
 
@@ -63,7 +64,7 @@ Current DNS policy is not proof of the configuration at delivery time. A permiss
 
 ### P4 · Static attachment analysis (09–12)
 
-Read the MIME metadata without opening the attachment. Where extraction is necessary, use an approved tool in an isolated directory; treat attachment names as untrusted input, prevent path traversal and overwrites, and retain the original. Compute the hash from the decoded attachment bytes. Compare the exact byte size and format identification with available reputation metadata.
+Read the MIME metadata without opening the attachment. Where extraction is necessary, use an approved tool in an isolated directory; treat attachment names as untrusted input, prevent path traversal and overwrites, and retain the original. Use exclusive file creation in a fresh directory without symlinks; a single collision check followed by a normal write does not guarantee no overwrite. Compute the hash from the decoded attachment bytes. Compare the exact byte size and format identification with available reputation metadata.
 
 The room specifies SHA-256 using `sha256sum`, followed by a VirusTotal hash search. Search by hash only; do not upload the sample or confidential mail contents. A missing reputation result does not establish that a file is safe. Do not execute the sample.
 
@@ -93,14 +94,14 @@ Whether alternative valid methods incur a score penalty in this room is **UNKNOW
 
 For an independently reproducible investigation, retain:
 
-- All twelve requested evidence items with their sources and acquisition context.
+- Original EML hash (ID 00), preservation record and all twelve requested evidence items with sources and acquisition context.
 - A distinction between claimed sender identity and supported transport origin.
 - An interpretation of authentication, policy and alignment.
 - Static attachment identification and any permitted reputation cross-checks.
 - An evidence-supported conclusion, with unresolved questions clearly marked.
 - A retrospective documenting material deviations from the plan.
 
-**Status distinction:** Room completion and approximate duration were reported by the author. Full incident-evidence validation and a case-specific final verdict are not asserted in this public adaptation.
+**Status distinction:** Room completion, approximate duration, findings and the actual tool sequence are documented in the [retrospective](README.md). Original-message hashing and independent verification of the full evidence chain were not established by the completion notes.
 
 ## Reference
 
