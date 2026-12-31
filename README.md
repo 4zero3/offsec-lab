@@ -26,6 +26,7 @@ Profile and annual recap snapshot, 30 December 2026. These are platform achievem
 | [IIS configuration review](reports/iis-configuration-review.md) | Web exposure, service identity and evidence-based conclusions |
 | [SOC L1 Alert Reporting](labs/thm/machine_name/soc_l1_alert_reporting/README.md) | Evidence, incident timelines and escalation |
 | [SOC Workbooks and Lookups](labs/thm/machine_name/soc_workbooks_and_lookups.md/README.md) | Consistent triage and analytical workflows |
+| [The Greenholt Phish](labs/thm/machine_name/greenholt_phish/README.md) | Email forensics, SOC triage and methodological efficiency |
 | [Detection Principles](methodology/defense/00_detection_principles.md) | Telemetry, correlation and detection limitations |
 
 The two assessment reports are training case summaries. They explain observations, security implications and recommended controls without publishing credentials, lab solutions or attack procedures.

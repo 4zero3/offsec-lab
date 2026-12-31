@@ -14,6 +14,7 @@ My TryHackMe profile documents the broader training activity. This repository de
 | TakeOver | Interpreting observations and reviewing exposure |
 | [SOC L1 Alert Reporting](machine_name/soc_l1_alert_reporting/README.md) | Evidence and escalation |
 | [SOC Workbooks and Lookups](machine_name/soc_workbooks_and_lookups.md/README.md) | Consistent analysis and context |
+| [The Greenholt Phish](machine_name/greenholt_phish/README.md) | Email investigation, evidence validation and workflow optimization |
 
 Additional assessment summaries: [Linux security assessment](../../reports/linux-security-assessment.md) and [IIS configuration review](../../reports/iis-configuration-review.md).
 
