@@ -1,14 +1,12 @@
 # SOC L1 alert reporting
 
-[← TryHackMe](../../README.md) · [Portfolio](../../../../README.md)
+[← TryHackMe studies](../../README.md) · [Portfolio](../../../../README.md)
 
 ## Scope
 
 This entry documents the operational takeaways from the TryHackMe room **SOC L1 Alert Reporting**.  
 It is not a walkthrough and not a task-by-task reproduction.  
 Its purpose is to translate the reusable logic behind alert reporting, escalation and communication into a durable form.
-
----
 
 ## Objective
 
@@ -23,9 +21,7 @@ Core goals:
 - handle communication edge cases in a structured way
 - derive reusable repository structure from room content
 
----
-
-## Core Concepts
+## Core concepts
 
 The room makes clear that reporting is not an administrative ending step.  
 It is part of incident handling itself.
@@ -40,9 +36,7 @@ A good alert report should:
 
 This shifts reporting from post-analysis documentation to documentation as part of analysis.
 
----
-
-## Operational Takeaways
+## Operational takeaways
 
 ### 1. Reporting preserves context
 
@@ -93,9 +87,7 @@ Important edge cases include:
 
 These cases show that defensive quality depends not only on analysis, but also on coordination.
 
----
-
-## Example Case Logic
+## Example case logic
 
 A strong example in the room is a **Double-Extension File Creation** case involving a suspicious download followed by escalation.  
 The value of that case lies not in report length, but in report clarity.
@@ -111,9 +103,7 @@ The case shows that a good report combines:
 A useful report is therefore not maximally long.  
 It is precise, evidence-based and operationally actionable.
 
----
-
-## Reporting Checklist
+## Reporting checklist
 
 The checklist shown in the room defines a practical minimum standard for alert reporting:
 
@@ -125,9 +115,7 @@ The checklist shown in the room defines a practical minimum standard for alert r
 
 These points are a strong reusable baseline for future defensive case handling.
 
----
-
-## Communication and Escalation Cases
+## Communication and escalation cases
 
 The room presents several communication and escalation scenarios that matter in practice:
 
@@ -139,9 +127,7 @@ The room presents several communication and escalation scenarios that matter in 
 
 These scenarios make clear that SOC work is not only technical analysis, but also workflow stability.
 
----
-
-## Repository Mapping
+## Repository mapping
 
 This hands-on entry maps primarily to the following repository areas:
 
@@ -149,8 +135,6 @@ This hands-on entry maps primarily to the following repository areas:
 - `methodology/defense/06_detection_failures.md`
 
 Its operational value lies not in completing the room itself, but in converting it into reusable structure.
-
----
 
 ## Screenshots
 
@@ -164,8 +148,6 @@ They document in particular:
 - the 5W structure
 - the reporting checklist
 - an example alert report layout
-
----
 
 ## Reflection
 

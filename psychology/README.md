@@ -1,4 +1,4 @@
-# Human Factors & Decision Architecture
+# Human factors and decision architecture
 
 [← Portfolio](../README.md) · [Quarter-end case study](08_quarter_end_case_study.md) · [Defensive decision points](../methodology/defense/07_decision_points.md)
 

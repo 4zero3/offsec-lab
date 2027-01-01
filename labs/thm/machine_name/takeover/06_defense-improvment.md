@@ -1,6 +1,6 @@
-# Defense — improvement
+# TakeOver — defense: improvement
 
-[← Case study](README.md) · [TryHackMe studies](../../README.md)
+[← Case study](README.md) · [TryHackMe studies](../../README.md) · [Portfolio](../../../../README.md)
 
 ## Objective
 
@@ -8,9 +8,7 @@ The objective of this chapter is to align infrastructure, visibility, and operat
 
 The goal is not only to fix one exposed hostname pattern, but to reduce the gap between what systems actually expose and what defenders believe they expose.
 
----
-
-## Improvement Logic
+## Improvement logic
 
 The findings from this case do not only point to technical exposure.
 They also point to process drift.
@@ -23,9 +21,7 @@ Improvement therefore means turning a one-time finding into a repeatable control
 - inventories should reflect real deployed services
 - review cycles should detect drift before external recon does
 
----
-
-## Improvement Measures
+## Improvement measures
 
 The following measures strengthen long-term alignment:
 
@@ -38,9 +34,7 @@ The following measures strengthen long-term alignment:
 
 These measures improve not only visibility, but control over visibility.
 
----
-
-## Certificate Governance
+## Certificate governance
 
 Certificate management should not be treated as a separate administrative task detached from attack surface review.
 
@@ -54,9 +48,7 @@ For that reason:
 
 A certificate should not outlive the operational need of the names it contains.
 
----
-
-## Asset Alignment
+## Asset alignment
 
 An asset inventory is only useful if it reflects the infrastructure as it actually exists.
 
@@ -70,9 +62,7 @@ They should also track:
 
 This turns inventory from static documentation into an active control surface.
 
----
-
-## Recon as Internal Control
+## Recon as internal control
 
 Reconnaissance should not be treated purely as an attacker technique.
 It should also function as an internal verification method.
@@ -87,9 +77,7 @@ For that reason, controlled internal recon should be institutionalized to answer
 
 This makes recon part of assurance, not only part of offense.
 
----
-
-## Improvement Outcome
+## Improvement outcome
 
 If these measures are applied consistently, future exposure is less likely to persist unnoticed across multiple technical layers.
 

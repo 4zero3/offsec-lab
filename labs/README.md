@@ -1,4 +1,4 @@
-# Labs & projects
+# Labs and projects
 
 [← Portfolio](../README.md)
 

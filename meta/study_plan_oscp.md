@@ -30,4 +30,3 @@ Only certifications actually earned will be listed as achieved. Course completio
 A milestone is complete when its official examination result confirms it. Preparation evidence and self-assessment are useful inputs but do not constitute an awarded certificate.
 
 [Constraints](constraints.md) · [Personal rules](personal_rules.md)
-

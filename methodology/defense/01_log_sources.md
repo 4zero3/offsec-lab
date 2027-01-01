@@ -11,47 +11,43 @@ Without these sources, detection theory remains without operational basis.
 This chapter is not intended as a tool list or SIEM configuration guide.  
 It is intended as a **coverage model**: which sources are essential for which attack phases, and where their limits are.
 
----
-
-## 1. The 4 Pillars of Telemetry
+## 1. The 4 pillars of telemetry
 
 Log sources are grouped by their **observation layer**.  
 Each layer covers different attack phases and techniques.
 
-### 1.1 Endpoint Telemetry
+### 1.1 Endpoint telemetry
 
 **What:** Process/file/registry/network activity on endpoints.  
 **Value:** Visibility into code execution, persistence, credential abuse, lateral movement.  
 **Sources:** EDR agents (Sysmon, Defender, CrowdStrike), OS events (Windows Security, Linux Audit).  
 **Blind Spot:** Headless/cloud workloads without agents.
 
-### 1.2 Network Telemetry
+### 1.2 Network telemetry
 
 **What:** Communication between systems (IP, port, protocol, payload metadata).  
 **Value:** Visibility into initial access, C2, exfiltration, scanning.  
 **Sources:** NetFlow, proxy logs, DNS, firewall/IDS, NDR.  
 **Blind Spot:** Encrypted traffic without inspection or metadata strategy.
 
-### 1.3 Identity Telemetry
+### 1.3 Identity telemetry
 
 **What:** Authentication, permissions, group memberships.  
 **Value:** Visibility into privilege escalation, credential theft, account abuse.  
 **Sources:** AD audit logs, Kerberos events, IAM logs (Azure AD, Okta), VPN logins.  
 **Blind Spot:** Service accounts, token abuse, pass-the-hash without correlation.
 
-### 1.4 Cloud / Control Plane Telemetry
+### 1.4 Cloud / control plane telemetry
 
 **What:** API calls, IAM changes, storage access, compute events.  
 **Value:** Visibility into cloud-native attacks, misconfigurations, lateral movement.  
 **Sources:** CloudTrail (AWS), Azure Monitor, GCP audit logs, Kubernetes audit logs.  
 **Blind Spot:** Serverless without logging, incomplete audit trails.
 
----
-
-## 2. Coverage Matrix – Which Source Covers What?
+## 2. Coverage matrix — which source covers what?
 
 | Attack Phase | Endpoint | Network | Identity | Cloud |
-|--------------|----------|---------|----------|-------|
+| --- | --- | --- | --- | --- |
 | Recon | - | DNS, scanning | - | - |
 | Initial Access | Phishing, exploit artefacts | C2, exploit, inbound traffic | VPN logins | IAM abuse |
 | Execution | Process creation | - | - | Lambda / function execution |
@@ -62,66 +58,60 @@ Each layer covers different attack phases and techniques.
 
 **Rule:** As a rule, each phase should be covered by at least two independent sources for robust detection.
 
----
-
-## 3. Source Prioritisation
+## 3. Source prioritisation
 
 Not all logs have the same value.  
 Prioritisation follows **signal/noise ratio**, **coverage gap** and **correlation depth**.
 
-### Priority 1 – Essential
+### Priority 1 — essential
 
 - Windows Security Logs (4624/4625/4672/4673)
 - Sysmon or equivalent endpoint process telemetry
 - proxy/DNS logs
 - AD audit logs
 
-### Priority 2 – High Value
+### Priority 2 — high value
 
 - firewall/NetFlow
 - EDR behavioural logs
 - CloudTrail/IAM logs
 - VPN and MFA events
 
-### Priority 3 – Supplementary
+### Priority 3 — supplementary
 
 - application logs
 - WAF logs
 - mobile device logs
 - database / SaaS logs
 
----
-
-## 4. Common Coverage Gaps
+## 4. Common coverage gaps
 
 The largest blind spots in log coverage:
 
-### 4.1 Missing Endpoint Visibility
+### 4.1 Missing endpoint visibility
 
 - IoT/OT devices without agents
 - legacy Windows systems without Sysmon
 - headless servers without EDR
 
-### 4.2 Encrypted Traffic
+### 4.2 Encrypted traffic
 
 - HTTPS without proxy inspection
 - TLS C2 without metadata analysis
 
-### 4.3 Identity Blind Spots
+### 4.3 Identity blind spots
 
 - service accounts without audit
 - token abuse without host correlation
 - pass-the-hash without network correlation
 
-### 4.4 Cloud Misconfigurations
+### 4.4 Cloud misconfigurations
 
 - serverless without logging
 - IAM changes without alerting
 - audit trails only partially enabled
 
----
-
-## 5. Integration into the Detection Pipeline
+## 5. Integration into the detection pipeline
 
 Log sources are the input for the following pipeline:
 
@@ -139,9 +129,7 @@ Detection quality therefore depends not only on the source itself, but also on h
 `01_log_sources.md` therefore does not end with the question of what is collected.  
 It leads directly to the question of how durable patterns emerge from it.
 
----
-
-## 6. Boundary of This Chapter
+## 6. Boundary of this chapter
 
 This chapter does not cover:
 
@@ -153,9 +141,7 @@ This chapter does not cover:
 Those follow later from the structure.  
 `01_log_sources.md` defines the **visibility base**, not the finished detection.
 
----
-
-## Key Principle
+## Key principle
 
 Log sources are not merely technical inputs.  
 They define the boundaries of what a defensive system is capable of knowing.

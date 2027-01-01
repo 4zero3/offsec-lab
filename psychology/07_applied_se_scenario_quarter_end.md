@@ -27,7 +27,7 @@ I use *metacognitive distance* as shorthand for the opportunity to step back and
 | The deadline is close, but the hold is available and the reviewer uses it. | The deadline is part of the context. | VB3 cannot be inferred from the clock alone. |
 | A dashboard and a handover note show the same approval ID. | Both refer to one event. Count it once. | Whether an independent decision exists elsewhere. |
 
-## How I would challenge the model
+## How i would challenge the model
 
 Give two reviewers the same synthetic case and the same approval policy. Ask them to identify evidence, select any relevant bands and record what would change their assessment. Allow “insufficient evidence” as an answer.
 

@@ -10,8 +10,6 @@ Detection begins with the question of which parts of a system are observable at 
 This chapter therefore comes before `01_log_sources.md`, `02_alert_patterns.md` and `03_triage_and_escalation_logic.md`.
 It does not describe concrete tools, but the reasoning model on which later detection depends.
 
----
-
 ## 1. Detection is visibility under constraint
 
 Detection is the ability to derive reliable indicators of security-relevant activity from incomplete telemetry.
@@ -25,8 +23,6 @@ The first question is not:
 
 It is:
 “Which activity is visible in this system at all?”
-
----
 
 ## 2. Signal matters more than volume
 
@@ -46,8 +42,6 @@ Signal without context produces false positives.
 Context without signal produces blindness.
 Detection needs both.
 
----
-
 ## 3. Telemetry exists before every rule
 
 There is no detection without visibility.
@@ -62,8 +56,6 @@ It is the material foundation of detection.
 Weak telemetry produces weak rules.
 Missing telemetry produces false confidence.
 
----
-
 ## 4. Detection is correlation, not isolated event
 
 An isolated event is rarely meaningful on its own.
@@ -77,8 +69,6 @@ Detection therefore asks not only:
 
 But:
 “Which events together form a durable hypothesis?”
-
----
 
 ## 5. Detection is iterative, not static
 
@@ -95,8 +85,6 @@ Every detection creates follow-up questions:
 Detection is therefore not a finished product.
 It is a continuous process of tuning and learning.
 
----
-
 ## 6. Good detection serves decision
 
 The purpose of detection is not alert production.
@@ -110,8 +98,6 @@ A good detection must therefore be:
 
 If a detection fires but prepares no usable decision, it remains operationally limited.
 
----
-
 ## 7. Detection failure is not exception, but information
 
 Every missed detection reveals something about the limits of the system.
@@ -120,8 +106,6 @@ Failures are not only defects, but indicators of blind spots in telemetry, logic
 For that reason, detection failure is not only an end chapter.
 It is already embedded in the principles:
 Every detection should be designed under the question of how it will fail.
-
----
 
 ## Boundary of this chapter
 
@@ -134,9 +118,7 @@ This chapter does not cover:
 Those follow only indirectly from the principles.
 `00_detection_principles.md` defines the reasoning base, not the tooling.
 
----
-
-## Key Principle
+## Key principle
 
 Detection is the controlled reduction of uncertainty from incomplete visibility.
 Not every activity becomes visible.

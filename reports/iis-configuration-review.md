@@ -37,4 +37,3 @@ No remediation retest was performed.
 ## Lesson learned
 
 A strong report separates a visible indicator from its proven impact. A configuration concern does not automatically establish access, privilege escalation or data disclosure.
-

@@ -18,8 +18,6 @@ This file is not a phishing checklist.
 It is a structural model for where secure behavior
 must be protected inside real work.
 
----
-
 ## Objective
 
 The objective is to identify where exploitability emerges
@@ -36,9 +34,7 @@ A decision point becomes relevant when:
 The defensive goal is not permanent suspicion.  
 It is to make unsafe execution harder than safe verification.
 
----
-
-## Core Principle
+## Core principle
 
 > Defense should not only detect malicious content.  
 > It should interrupt the decision that would make the content effective.
@@ -55,9 +51,7 @@ whether a message looks suspicious,
 but whether the target is still operating
 in a state where verification remains behaviorally realistic.
 
----
-
-## What a Decision Point Is
+## What a decision point is
 
 A decision point is the moment at which a target
 must choose between execution and verification.
@@ -84,9 +78,7 @@ a decision point matters when four elements converge:
 If these conditions align,
 the system must not rely on vigilance alone.
 
----
-
-## Why Decision Points Matter
+## Why decision points matter
 
 Security failure in human workflows rarely begins
 with total loss of judgment.
@@ -106,9 +98,7 @@ but becomes progressively less probable.
 If those moments are not protected,
 the workflow itself becomes part of the vulnerability.
 
----
-
-## Decision Point Model
+## Decision point model
 
 Decision points can be understood
 as moments of shrinking verification capacity.
@@ -131,11 +121,9 @@ This is why artifact-centered defense is incomplete.
 It misses the operational moment
 where secure behavior becomes harder than insecure behavior.
 
----
+## Typical defensive decision points
 
-## Typical Defensive Decision Points
-
-### 1. New Action inside Familiar Context
+### 1. New action inside familiar context
 
 A workflow introduces a new step,
 but frames it as a continuation of something known.
@@ -159,7 +147,7 @@ Validate action changes, not sender familiarity alone.
 
 ---
 
-### 2. Authority-Coupled Execution
+### 2. Authority-coupled execution
 
 The requested action is tied to hierarchy,
 escalation pressure, or perceived strategic importance.
@@ -183,7 +171,7 @@ Authority must never remove verification requirements.
 
 ---
 
-### 3. Time-Compressed Approval
+### 3. Time-compressed approval
 
 A narrow time window is attached to the action.
 
@@ -206,7 +194,7 @@ that remain legitimate under urgency.
 
 ---
 
-### 4. Relief-as-Solution Moment
+### 4. Relief-as-solution moment
 
 A workaround appears exactly when
 the normal process feels blocked, slow, or frustrating.
@@ -232,7 +220,7 @@ and independently verifiable.
 
 ---
 
-### 5. Multi-Channel Reinforcement
+### 5. Multi-channel reinforcement
 
 The same request is repeated or reinforced
 through another channel such as phone or chat.
@@ -256,7 +244,7 @@ channel multiplication is not verification.
 
 ---
 
-### 6. Post-Commitment Acceleration
+### 6. Post-commitment acceleration
 
 The target has already taken a small step,
 and pressure is increased for fast completion.
@@ -280,47 +268,45 @@ but because disengagement became harder.
 Controls must exist before and during commitment,
 not only after completion.
 
----
-
-## Verification Failure Modes
+## Verification failure modes
 
 Decision points usually degrade through one or more
 predictable failure modes.
 
-### Context Substitution
+### Context substitution
 
 The target checks fit, not authenticity.
 
 The event seems to belong,
 so independent verification weakens.
 
-### Authority Override
+### Authority override
 
 Role hierarchy suppresses procedural hesitation.
 
 The target acts because the source appears entitled to bypass friction.
 
-### Urgency Compression
+### Urgency compression
 
 Time pressure narrows cognitive bandwidth.
 
 The target no longer asks what is true,
 but what must be finished.
 
-### Routine Absorption
+### Routine absorption
 
 Repeated workflow patterns reduce attention.
 
 The target classifies the event as normal process noise.
 
-### Relief Capture
+### Relief capture
 
 A workaround appears as resolution.
 
 The target is grateful for progress
 and becomes less likely to inspect the route.
 
-### Commitment Lock-In
+### Commitment lock-in
 
 Partial engagement increases continuation pressure.
 
@@ -331,14 +317,12 @@ These are not moral failures.
 They are predictable outputs
 of weakly defended decision environments.
 
----
-
-## Defensive Control Logic
+## Defensive control logic
 
 Every relevant decision point should map
 to one or more control layers.
 
-### Technical Controls
+### Technical controls
 
 Technical controls are strongest
 where actions pass through infrastructure.
@@ -362,7 +346,7 @@ but not sufficient on their own.
 
 ---
 
-### Process Controls
+### Process controls
 
 Process controls matter where
 the artifact may appear plausible,
@@ -383,7 +367,7 @@ instead of transmitting it directly to the individual.
 
 ---
 
-### Human Controls
+### Human controls
 
 Human controls are not about blame.
 They are about preserving usable verification behavior.
@@ -400,9 +384,7 @@ Examples:
 Human controls must be rehearsable
 and behaviorally realistic under stress.
 
----
-
-## Decision Stop Logic
+## Decision stop logic
 
 A **decision stop** is a deliberate interruption
 inserted at the point where execution begins
@@ -429,9 +411,7 @@ The purpose of the stop is not delay for its own sake.
 It is to restore metacognitive distance
 before execution becomes automatic.
 
----
-
-## Decision Stop Questions
+## Decision stop questions
 
 Useful defensive decision stops do not begin with
 “Does this look malicious?”
@@ -449,9 +429,7 @@ These questions are valuable
 because they target decision conditions,
 not only message appearance.
 
----
-
-## Kaizen Loop
+## Kaizen loop
 
 Decision points should not remain theoretical.  
 They must be tested, measured, and hardened iteratively.
@@ -470,7 +448,7 @@ They must be tested, measured, and hardened iteratively.
 6. Re-run and compare  
 7. Retain only what improves real resilience  
 
-### Key Question
+### Key question
 
 Not: “Did the user click?”  
 But: **At which decision point did the stop fail?**
@@ -478,17 +456,13 @@ But: **At which decision point did the stop fail?**
 This produces more useful defensive learning
 than artifact-focused awareness metrics.
 
----
-
 ## Relationship to the quarter-end case
 
 The [quarter-end case study](../../psychology/08_quarter_end_case_study.md) applies these questions to a fictional payment handover. The decision turns on a single detail. Which revision does the approval cover?
 
 The [Verification Bands](../../psychology/07_applied_se_scenario_quarter_end.md) are my conceptual labels for discussing possible gaps in verification. They can overlap, and a pending check can be evidence that a control is working. They do not predict how an employee will behave.
 
----
-
-## Defensive Use
+## Defensive use
 
 This file is intended for:
 
@@ -503,9 +477,7 @@ It should be used to improve how organizations
 protect the moment of decision,
 not merely how they classify suspicious artifacts.
 
----
-
-## Final Note
+## Final note
 
 If a workflow makes insecure execution easier
 than safe verification,

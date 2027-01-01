@@ -5,14 +5,12 @@
 **Author:** 4zero3  
 **Date:** 2026-03-10  
 
-## Executive Summary
+## Executive summary
 
 This note documents three core L1 SOC competencies observed during THM triage practice: **reporting, escalation and communication**.  
 The goal is to preserve analysis context, ensure proper threat handling and maintain operational coordination inside the SOC.
 
----
-
-## 1. Alert Reporting
+## 1. Alert reporting
 
 **Purpose:**  
 Provide detailed True Positive (TP) documentation before L2 handoff. This preserves context and saves analysis time.
@@ -23,7 +21,7 @@ L2 analysts require initial context to avoid starting investigations from scratc
 **How:**  
 Use the **5Ws framework** (Who, What, When, Where, Why) combined with evidence such as logs or screenshots.
 
-### Reporting Template
+### Reporting template
 
 ```
 Status: Closed | Severity: High | Verdict: TP | Assignee: L2
@@ -36,17 +34,13 @@ Actions Taken:
 Escalation Reason:
 ```
 
-### Example (Phishing)
+### Example (phishing)
 09:12 UTC – Attachment REPORT.rar delivered via email.
 SPF validation failed.
 Verdict: True Positive.
 Escalation: Malware analysis required.
 
-
-
----
-
-## 2. Alert Escalation
+## 2. Alert escalation
 
 **Trigger:**  
 True Positives that require deeper investigation, for example:
@@ -69,21 +63,17 @@ L2 inherits full context and can continue analysis without repeating triage work
 
 High or Critical severity alerts — or any situation involving uncertainty — must be escalated to **L2**.
 
----
-
-## 3. Communication Scenarios
+## 3. Communication scenarios
 
 | Scenario | Action |
-|--------|--------|
+| --- | --- |
 | L2 offline (Critical, 30min no reply) | Use emergency contacts: Call L2 → L3 → Manager |
 | Slack/Teams compromise | Do **not** use compromised chat – phone communication only |
 | Alert flood (including critical alerts) | Prioritize workflow and notify L2 immediately |
 | Late misclassification detected | Immediate escalation to L2 (potential dwell time risk) |
 | Unsearchable SIEM logs | Perform partial triage and escalate to L2 or engineering |
 
----
-
-## Key Takeaway
+## Key takeaway
 
 Reporting preserves investigative context.  
 Escalation ensures threats are properly analyzed.  

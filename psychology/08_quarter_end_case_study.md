@@ -54,7 +54,7 @@ Show the revision and the decision together. Preserve the earlier approval in th
 
 These are acceptance criteria for a proposed design. No live system was tested and no retest results are claimed.
 
-## What I would tell the process owner
+## What i would tell the process owner
 
 **Verification must be normal, not heroic.** A reviewer should be able to answer “Approved for which revision?” from the same screen used to decide whether work can continue.
 

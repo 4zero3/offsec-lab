@@ -9,4 +9,3 @@ This section defines how I organize continuing professional development, evaluat
 - [Personal rules](personal_rules.md) — documented decisions, quality review and approval boundaries.
 
 The roadmap builds on existing professional experience in IT operations and administration. Certification milestones are not a substitute for demonstrated ability, and planned qualifications are not represented as achieved.
-

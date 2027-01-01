@@ -10,11 +10,13 @@ My TryHackMe profile documents the broader training activity. This repository de
 
 | Study | Focus |
 | --- | --- |
-| Object-level access control | Authorization design and defensive controls |
-| TakeOver | Interpreting observations and reviewing exposure |
-| [SOC L1 Alert Reporting](machine_name/soc_l1_alert_reporting/README.md) | Evidence and escalation |
-| [SOC Workbooks and Lookups](machine_name/soc_workbooks_and_lookups.md/README.md) | Consistent analysis and context |
+| [Object-level access control](machine_name/IDOR/README.md) | Authorization design and defensive controls |
+| [TakeOver](machine_name/takeover/README.md) | Interpreting observations and reviewing exposure |
+| [SOC L1 alert reporting](machine_name/soc_l1_alert_reporting/README.md) | Evidence and escalation |
+| [SOC workbooks and lookups](machine_name/soc_workbooks_and_lookups.md/README.md) | Consistent analysis and context |
 | [The Greenholt Phish](machine_name/greenholt_phish/README.md) | Email investigation, evidence validation and workflow optimization |
+| [OhSINT](machine_name/ohsint/README.md) | Passive OSINT, source evaluation and privacy risks |
+| [Windows endpoint triage — LOKI and YARA](machine_name/windows_endpoint_triage_loki_yara/README.md) | IOC analysis, endpoint triage and detection engineering |
 
 Additional assessment summaries: [Linux security assessment](../../reports/linux-security-assessment.md) and [IIS configuration review](../../reports/iis-configuration-review.md).
 

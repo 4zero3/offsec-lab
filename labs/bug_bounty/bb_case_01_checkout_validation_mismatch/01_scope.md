@@ -1,13 +1,15 @@
-# Scope – Address Consistency Failure (Real Scenario_bug_bounty)
+# Address consistency failure — scope
 
-## Initial Situation
+[← Case study](README.md) · [Portfolio](../../../README.md)
+
+## Initial situation
 **Target Type:** authenticated e-commerce checkout workflow  
 **Target:** private bug bounty target redacted
 
 **Objective:**
 > Determine whether one logically consistent address state is enforced across checkout-relevant workflow stages.
 
-## Investigation Focus
+## Investigation focus
 - delivery address handling
 - invoice address handling
 - country / city / postcode / street consistency
@@ -24,7 +26,7 @@ Single authenticated user context only.
 - privilege escalation
 - destructive automation
 
-## Success Condition
+## Success condition
 - contradictory address state introduced
 - workflow continuity without restored consistency
 - reflected in final stored order data

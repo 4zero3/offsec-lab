@@ -10,4 +10,3 @@ These case summaries demonstrate analysis, communication and remediation thinkin
 | [IIS configuration review](iis-configuration-review.md) | TryHackMe · Web Server Attacks II | Information exposure and least privilege |
 
 Each report distinguishes the source observations, the potential impact, the recommended controls and the proposed validation criteria. Sensitive lab material is omitted.
-

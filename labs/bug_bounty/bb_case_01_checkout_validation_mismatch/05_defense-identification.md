@@ -1,6 +1,8 @@
-# Defense Identification – Address Consistency Failure
+# Address consistency failure — defense identification
 
-## Failed Control
+[← Case study](README.md) · [Portfolio](../../../README.md)
+
+## Failed control
 > authoritative server-side enforcement of one coherent address state across workflow transitions
 
 Break between:
@@ -9,7 +11,7 @@ Break between:
 - preview generation
 - persistence
 
-## Defensive Weakness
+## Defensive weakness
 1. **Fragmented Authority**: UI vs. backend standards differ
 2. **No Final Revalidation**: preview survives completion
 3. **Object Not Unified**: components evaluated separately

@@ -1,6 +1,8 @@
-# Dead Ends – Address Consistency Failure (Real Scenario_bug_bounty)
+# Address consistency failure — dead ends
 
-## Rejected Interpretations
+[← Case study](README.md) · [Portfolio](../../../README.md)
+
+## Rejected interpretations
 1. **Pure Frontend**: survived backend → rejected
 2. **Single Request**: needed full workflow → rejected  
 3. **Browser Artifacts**: unstable → discarded

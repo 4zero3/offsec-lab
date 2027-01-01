@@ -1,6 +1,6 @@
 # Personal rules — engineering and security quality
 
-[← Meta](README.md)
+[← Meta](README.md) · [Portfolio](../README.md)
 
 ## Principles
 
@@ -27,4 +27,3 @@ Respect scope, confidentiality and approval gates. Do not silently change approv
 ## Continuous improvement
 
 Review what worked, what failed and why. Preserve useful evidence, correct root causes and adjust the approach where a recurring issue reveals a process weakness.
-

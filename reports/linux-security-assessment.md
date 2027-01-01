@@ -31,4 +31,3 @@ These are proposed criteria, not completed retests.
 ## Lesson learned
 
 The security impact of an individual weakness depends on the surrounding system. Review related controls together, document what is actually observed, and address the underlying access and credential-management decisions.
-

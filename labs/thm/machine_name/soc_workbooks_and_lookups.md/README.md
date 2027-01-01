@@ -1,14 +1,12 @@
 # SOC workbooks and lookups
 
-[← TryHackMe](../../README.md) · [Portfolio](../../../../README.md)
+[← TryHackMe studies](../../README.md) · [Portfolio](../../../../README.md)
 
 ## Scope
 
 This entry documents the operational takeaways from the TryHackMe room **SOC Workbooks and Lookups**.  
 It is not a walkthrough and not a task-by-task reproduction.  
 Its purpose is to translate the practical role of workbooks, lookups and internal reference structures into a reusable form.
-
----
 
 ## Objective
 
@@ -23,9 +21,7 @@ Core goals:
 - make visible the boundary between support and blind proceduralism
 - derive reusable structure for the repository
 
----
-
-## Core Concepts
+## Core concepts
 
 The room makes clear that workbooks and lookups are not minor convenience tools.  
 They are part of the operational infrastructure of a functioning SOC.
@@ -44,9 +40,7 @@ Lookups help analysts to:
 - derive context from structure instead of memory
 - reduce search overhead and analytical friction
 
----
-
-## Operational Takeaways
+## Operational takeaways
 
 ### 1. Standardisation reduces variance
 
@@ -84,9 +78,7 @@ For that reason, workbooks and lookups are not comfort features, but signs of op
 They connect individual cases to institutional knowledge.  
 In that sense, they function as a memory and stability layer for defense.
 
----
-
-## Practical Value
+## Practical value
 
 The practical value of the room lies in shifting attention from alerts to process support.  
 It shows that good defense does not consist only of detection and escalation, but also of well-prepared support structures.
@@ -99,9 +91,7 @@ These structures improve:
 - shift handovers
 - reusability of accumulated experience
 
----
-
-## Repository Mapping
+## Repository mapping
 
 This hands-on entry maps primarily to the following repository areas:
 
@@ -110,8 +100,6 @@ This hands-on entry maps primarily to the following repository areas:
 
 Its real value lies not in completing the room itself, but in converting its ideas into a durable working model.
 
----
-
 ## Screenshots
 
 Supporting screenshots for this entry are stored in:
@@ -119,8 +107,6 @@ Supporting screenshots for this entry are stored in:
 `./screenshots/`
 
 They document the room context as well as the internal support mechanisms discussed for SOC analysts.
-
----
 
 ## Reflection
 

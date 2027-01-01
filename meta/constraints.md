@@ -1,6 +1,6 @@
 # Constraints — scope, quality and resources
 
-[← Meta](README.md)
+[← Meta](README.md) · [Portfolio](../README.md)
 
 Constraints support reliable work. They define what can be assessed, what can be published and what requires a separate decision.
 
@@ -20,4 +20,3 @@ A work session should leave a concise record of the objective, observations, dec
 ## Public portfolio
 
 Public material should be concise, attributable and appropriate for its audience. Training evidence is identified as such; private engineering work is represented only by approved high-level descriptions.
-

@@ -1,6 +1,6 @@
 # Object-level access control (IDOR)
 
-[← TryHackMe](../../README.md) · [Portfolio](../../../../README.md)
+[← TryHackMe studies](../../README.md) · [Portfolio](../../../../README.md)
 
 **TryHackMe · Training case · Working notes**
 

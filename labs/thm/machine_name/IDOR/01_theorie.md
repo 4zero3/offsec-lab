@@ -1,13 +1,13 @@
-# 01_theory.md
+# IDOR — theory
 
-# Theory
+[← Case study](README.md) · [TryHackMe studies](../../README.md) · [Portfolio](../../../../README.md)
 
 ## Definition
 IDOR stands for Insecure Direct Object Reference.
 
 It describes an access control weakness in which a user can access or manipulate an object by modifying a direct reference to it.
 
-## Core Problem
+## Core problem
 The application accepts a client-supplied object reference, such as:
 - `user_id`
 - `order_id`
@@ -16,7 +16,7 @@ The application accepts a client-supplied object reference, such as:
 
 The backend then processes that reference without verifying whether the referenced object belongs to the authorization scope of the current user.
 
-## Decision Architecture of the Failure
+## Decision architecture of the failure
 The vulnerable logic usually looks like this:
 
 1. The client requests object `X`.
@@ -26,12 +26,12 @@ The vulnerable logic usually looks like this:
 The missing stage is:
 4. Is the current user actually allowed to read, modify, delete, or export object `X`?
 
-## Why URL Manipulation Is Only a Symptom
+## Why URL manipulation is only a symptom
 Changing a URL parameter is not the vulnerability itself.
 
 It is only the method that makes the missing object-level authorization visible.
 
-## Typical Patterns
+## Typical patterns
 IDOR commonly appears in:
 - user profiles
 - invoices and orders
@@ -41,14 +41,14 @@ IDOR commonly appears in:
 - object-related status changes
 - reset, approval, or management flows
 
-## Horizontal and Vertical Direction
+## Horizontal and vertical direction
 Horizontal escalation:
 a user accesses another user's object within the same privilege class.
 
 Vertical escalation:
 a user reaches objects or functions belonging to a higher privilege tier.
 
-## Systemic Interpretation
+## Systemic interpretation
 IDOR is not primarily an input validation problem.
 
 It is broken access control at object level.

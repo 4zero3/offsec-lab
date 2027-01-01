@@ -1,6 +1,8 @@
-# Defense Improvement – Address Consistency Failure
+# Address consistency failure — defense improvement
 
-## Required Controls
+[← Case study](README.md) · [Portfolio](../../../README.md)
+
+## Required controls
 1. **Central Authority**: server-side validation only
 2. **Revalidate Everywhere**: update, preview, submission, persistence
 3. **Reject Contradiction**: block workflow if inconsistent

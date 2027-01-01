@@ -1,88 +1,86 @@
-# Investigation Writeup: Windows Endpoint Triage, LOKI & YARA
+# Windows endpoint triage — LOKI and YARA
 
-**Zielsystem:** Isolierte THM-Instanz (Windows Server 2016, Build `10.0.14393`; Hostname/IP geschwärzt)  
-**Kontext:** TryHackMe – Endpoint Investigation / Threat Hunting (Sysinternals, Process Hacker 2, LOKI, YARA)  
-**Datum:** 01.01.2027
+[← TryHackMe studies](../../README.md) · [Portfolio](../../../../README.md)
 
-> Öffentliche Portfolio-Fassung. Instanzkennungen, C2-Ziel und ausführbare Angriffsdetails wurden entfernt. Die Findings und die defensive Auswertung bleiben erhalten.
+**Endpoint investigation · Threat hunting · Detection engineering**
 
----
+| Context | Status |
+| --- | --- |
+| TryHackMe · Endpoint investigation / threat hunting | Training case |
+| Environment | Isolated THM instance · Windows Server 2016, build `10.0.14393` (hostname/IP redacted) |
+| Tools | Sysinternals, Process Hacker 2, LOKI, YARA |
+| Date | 1 January 2027 |
 
-## 1. Überlegung & Vorgehen
+> Public portfolio version. Instance identifiers, the C2 destination and executable attack details have been omitted. The findings and defensive analysis remain intact.
 
-Die Triage folgte einem dreistufigen Ansatz von der Live-Analyse über automatisiertes IOC-Scanning bis hin zum Detection Engineering:
+## 1. Approach and methodology
 
-1. **Live-Prozess- & Disk-Analyse:** Sichtung laufender Prozesse, Parent-Child-Beziehungen und Festplattenaktivitäten über Sysinternals (`procexp64.exe`), Resource Monitor (`resmon.exe`) und Process Hacker 2 zur schnellen Identifikation offensichtlicher Anomalien (u. a. `mim.exe` in `C:\TMP`).
-2. **Systemweiter IOC-Scan mit LOKI:** Ausführung von `loki.exe` mit direkter Umleitung in ein Logfile (`C:\Users\Administrator\Desktop\loki_scan.log`), um WMI-Persistenz, manipulierte Prozesse (PE-Sieve) und Dateisystem-Artefakte strukturiert per PowerShell (`Select-String`) auswerten zu können.
-3. **Gap-Analyse & Detection Engineering:** Abgleich der LOKI-Ergebnisse gegen den tatsächlichen Verzeichnisinhalt von `C:\TMP`. Identifikation der übersehenen Binary (`mim.exe`), statische String-Extraktion mit `strings64.exe` und Vervollständigung der benutzerdefinierten YARA-Regel (`test.yar`).
+Triage followed a three-stage approach, from live analysis through automated IOC scanning to detection engineering:
 
----
+1. **Live process and disk analysis:** Review running processes, parent-child relationships and disk activity using Sysinternals (`procexp64.exe`), Resource Monitor (`resmon.exe`) and Process Hacker 2 to identify obvious anomalies, including `mim.exe` in `C:\TMP`.
+2. **System-wide IOC scan with LOKI:** Run `loki.exe` with output redirected to a log file (`C:\Users\Administrator\Desktop\loki_scan.log`), enabling structured PowerShell (`Select-String`) analysis of WMI persistence, manipulated processes (PE-Sieve) and file-system artifacts.
+3. **Gap analysis and detection engineering:** Compare LOKI results against the actual contents of `C:\TMP`. Identify the missed binary (`mim.exe`), extract static strings with `strings64.exe` and complete the custom YARA rule (`test.yar`).
 
-## 2. Probleme, Hürden & Workarounds
+## 2. Constraints and workarounds
 
-* **WMI-Killswitch gegen Analyse-Tools:** Das Analysewerkzeug wurde beim Start sofort beendet. LOKI identifizierte einen WMI-EventFilter und zugehörigen EventConsumer, die auf die Beendigung des Analyseprozesses zielten.
-  *Workaround:* Ausweichverfahren für die zugelassene Laboranalyse genutzt; die ursprüngliche Störung und der zugehörige WMI-Befund wurden dokumentiert.
-* **Process Hacker 2 Crash im Disk-Tab:** Beim Wechsel auf den Reiter *Disk* stürzte Process Hacker 2 reproduzierbar ab (ETW-Treiberproblem auf älteren EC2-Windows-Instanzen).  
-  *Workaround:* Gegenprüfung der Disk-Aktivität über `resmon.exe` und Ableitung des Process-Hacker-Eintrags für verwaiste I/O-Zugriffe (`No process`).
-* **PowerShell-QuickEdit pausierte den LOKI-Scan:** Ein Klick ins Konsolenfenster schaltete die Titelleiste auf `Select Administrator: Windows PowerShell` und fror den Scan unbemerkt ein.  
-  *Workaround:* Fortsetzen per `Enter`/`Esc` und parallele Auswertung des laufenden Logfiles in einer zweiten PowerShell-Instanz.
-* **Versteckte Pfadstruktur & Tippfehler:** `Procmon64.exe` scheiterte zunächst an einem Typo (`SysinternalSuit` statt `SysinternalsSuite`); `loki.exe` lag eine Ebene tiefer unter `loki_0.33.0\loki\`.
-* **Unvollständige Modul- und Fund-Filter:** Die Konsolenausgabe von LOKI blendet interne Modulnamen aus; erst die Log-Auswertung zeigte die Sequenz `Init` → `PESieve` → `WMIScan` → `ProcessScan` (wobei `PESieve` noch zur Initialisierung zählt und `WMIScan` das erste eigentliche Scan-Modul war). Zudem schloss ein reiner `Alert:`-Filter das Hacktool `en-US.js` aus, da es mit Score 70 nur als `Warning:` geloggt wurde – erst der Pfad-Filter auf `C:\Users\Public\` lieferte alle Treffer.
+- **WMI kill switch targeting analysis tools:** The analysis tool terminated immediately on startup. LOKI identified a WMI EventFilter and associated EventConsumer targeting the analysis process.
+  *Workaround:* An alternative procedure was used for the authorized lab analysis; the original disruption and associated WMI finding were documented.
+- **Process Hacker 2 crash in the Disk tab:** Switching to the *Disk* tab repeatedly caused Process Hacker 2 to crash (reported ETW driver issue on older EC2 Windows instances).  
+  *Workaround:* Cross-check disk activity using `resmon.exe` and infer the Process Hacker entry for orphaned I/O activity (`No process`).
+- **PowerShell QuickEdit paused the LOKI scan:** Clicking the console changed the title bar to `Select Administrator: Windows PowerShell` and silently suspended scanning.  
+  *Workaround:* Resume using `Enter`/`Esc` and analyze the ongoing log in a second PowerShell instance.
+- **Nested directory structure and typographical errors:** `Procmon64.exe` initially failed because of a typo (`SysinternalSuit` instead of `SysinternalsSuite`); `loki.exe` was located one level deeper under `loki_0.33.0\loki\`.
+- **Incomplete module and finding filters:** LOKI console output omits internal module names. Log analysis revealed the sequence `Init` → `PESieve` → `WMIScan` → `ProcessScan`; `PESieve` belongs to initialization, with `WMIScan` identified as the first actual scan module. An `Alert:`-only filter also excluded the hacktool `en-US.js` because its score of 70 was logged as `Warning:`; filtering by the path `C:\Users\Public\` included all findings.
 
----
+## 3. Findings
 
-## 3. Findings (Wo, Wie, Was, Warum)
+| Category | Location / artifact | Observation and mechanism | Security relevance |
+| --- | --- | --- | --- |
+| **WMI persistence** | `root\cimv2` | LOKI reported suspicious WMI subscriptions and indications of external beaconing (C2 destination redacted). | Potential fileless persistence and C2 communication |
+| **Defense evasion** | `root\cimv2` (`ProcessStartTrigger`, `__FilterToConsumerBinding`) | Suspicious WMI event binding correlated with repeated termination of analysis processes. | Targeted disruption of incident response tools |
+| **Credential dumping** | `C:\TMP\mim.exe` (PID `4460`) | Indicators of credential access; identified in memory by PE-Sieve as `IMPLANTED PE: 1` but **missed** by the LOKI file scan. | Risk of credential exfiltration; detection gap |
+| **Network reconnaissance** | `C:\TMP\nbtscan.exe` (score `160`) | `FIRST_BYTES`: `4d5a90000300000004000000ffff0000b8000000`. Match on `Known Bad / Dual use classics` and a SHA-256 hash from the Emissary Panda toolset. | Internal NetBIOS scanning / lateral movement preparation |
+| **Lateral movement** | `C:\TMP\p.exe` (score `105`) | YARA match `APT_Cloaked_PsExec` (`Str1: psexesvc.exe`, `Str2: Sysinternals PsExec`). | Disguised PsExec associated with remote command execution |
+| **Persistence / dump** | `C:\TMP\schtasks-backdoor.ps1` and `somethingwindows.dmp` (score `60`) | Suspicious PowerShell script and 40 MB dump; LOKI reported an association between the artifacts. | Indicators of persistence and a potential memory dump |
+| **Trojan / loader** | `C:\TMP\xCmd.exe` (score `60`) | Match on `XOR_4byte_Key` (executable using four-byte XOR encryption, known from the Derusbi Trojan). | Disguised remote-execution or Trojan component |
+| **Masquerading** | `C:\Users\Public\svchost.exe` (score `155`) | Masquerades as a legitimate Windows system process (legitimate location: `C:\Windows\System32`). Suspicious path (`Stuff running where it normally shouldn't`) and size (`8192` bytes, `Suspicious_Size_svchost_exe`). | Concealing malicious execution as a system service |
+| **Payload staging** | `C:\Users\Public\en-US.js` (score `70`) | YARA match `CACTUSTORCH`. | Suspected payload staging; classified as a warning |
+| **Additional findings** | `C:\Users\Public\procdump64.exe`, `C:\inetpub\wwwroot\{b,test4}.jsp`, `PowerGUI\...\mk.ps1` | Misused Sysinternals dump tool, JSP web shells (Laudanum) and remnants of Base64-encoded Empire `Invoke-Mimikatz.ps1`. | Initial access (web shells) and additional credential-access indicators |
 
-| Kategorie | Fundort / Artefakt | Was & Wie (Mechanismus) | Warum relevant (Impact) |
-| :--- | :--- | :--- | :--- |
-| **WMI-Persistenz** | `root\cimv2` | LOKI meldete verdächtige WMI-Abonnements und Hinweise auf externes Beaconing (C2-Ziel geschwärzt). | Potenziell dateilose Persistenz und C2-Kommunikation |
-| **Defense Evasion** | `root\cimv2` (`ProcessStartTrigger`, `__FilterToConsumerBinding`) | Verdächtige WMI-Ereignisbindung korrelierte mit wiederholt beendeten Analyseprozessen. | Blockiert gezielt Incident-Response-Tools |
-| **Credential Dumping** | `C:\TMP\mim.exe` (PID `4460`) | Hinweise auf Credential Access; im RAM von PE-Sieve als `IMPLANTED PE: 1` erkannt, im LOKI-FileScan jedoch **übersehen**. | Risiko des Abflusses von Zugangsdaten; Detection Gap |
-| **Netzwerk-Recon** | `C:\TMP\nbtscan.exe` (Score `160`) | `FIRST_BYTES`: `4d5a90000300000004000000ffff0000b8000000`. Match auf `Known Bad / Dual use classics` sowie SHA256-Hash aus Emissary-Panda-Toolset. | Internes NetBIOS-Scanning / Lateral-Movement-Vorbereitung |
-| **Lateral Movement** | `C:\TMP\p.exe` (Score `105`) | YARA-Match `APT_Cloaked_PsExec` (`Str1: psexesvc.exe`, `Str2: Sysinternals PsExec`). | Verschleiertes PsExec zur Remote-Befehlsausführung |
-| **Persistenz / Dump** | `C:\TMP\schtasks-backdoor.ps1` & `somethingwindows.dmp` (Score `60`) | Auffälliges PowerShell-Skript und 40-MB-Dump; LOKI meldete eine Verbindung zwischen den Artefakten. | Hinweise auf Persistenz und potenziellen Speicher-Dump |
-| **Trojaner / Loader** | `C:\TMP\xCmd.exe` (Score `60`) | Match auf `XOR_4byte_Key` (4-Byte-XOR-verschlüsselte Executable, bekannt vom Derusbi-Trojaner). | Verschleierte Remote-Execution- oder Trojaner-Komponente |
-| **Masquerading** | `C:\Users\Public\svchost.exe` (Score `155`) | Gibt sich als legitimer Windows-Kernprozess aus (legitim: `C:\Windows\System32`). Auffällig durch Pfad (`Stuff running where it normally shouldn't`) und Größe (`8192` Bytes, `Suspicious_Size_svchost_exe`). | Tarnung bösartiger Ausführung als Systemdienst |
-| **Payload Staging** | `C:\Users\Public\en-US.js` (Score `70`) | YARA-Match `CACTUSTORCH`. | Verdacht auf Payload Staging; als Warning klassifiziert |
-| **Nebenfunde** | `C:\Users\Public\procdump64.exe`, `C:\inetpub\wwwroot\{b,test4}.jsp`, `PowerGUI\...\mk.ps1` | Missbrauchtes Sysinternals-Dump-Tool, JSP-Webshells (Laudanum) und Base64-kodierte Empire-`Invoke-Mimikatz.ps1`-Reste. | Initial Access (Webshells) & weitere Credential-Access-Spuren |
+## 4. Detection engineering: YARA rule (`test.yar`)
 
----
+Because LOKI did not report `C:\TMP\mim.exe` during its file-system scan, the prepared rule at `C:\Users\Administrator\Desktop\Tools\yara-v4.0.4-1544-win64\test.yar` was reviewed. It contained three placeholder strings (`??.??1`, `??.?x?`, `v?.?.?????7`).
 
-## 4. Detection Engineering: YARA-Regel (`test.yar`)
-
-Da LOKI `C:\TMP\mim.exe` beim Dateisystem-Scan nicht meldete, wurde die vorbereitete Regel unter `C:\Users\Administrator\Desktop\Tools\yara-v4.0.4-1544-win64\test.yar` analysiert. Sie enthielt drei Platzhalter-Strings (`??.??1`, `??.?x?`, `v?.?.?????7`).
-
-Mittels `strings64.exe` und gezieltem Regex-Filter auf `C:\TMP\mim.exe` wurden die fehlenden Artefakte extrahiert:
+The missing artifacts were extracted using `strings64.exe` and a targeted regular-expression filter against `C:\TMP\mim.exe`:
 
 ```powershell
 C:\Users\Administrator\Desktop\Tools\SysinternalsSuite\strings64.exe -nobanner C:\TMP\mim.exe | Select-String -Pattern '(^|\s)([a-zA-Z0-9]{2}\.[a-zA-Z0-9]{2}[1l]|[a-zA-Z0-9]{2}\.[a-zA-Z0-9]x[a-zA-Z0-9]|v.\..\.....7)($|\s)'
 ```
 
-**Vervollständigte Regel-Strings:**
-* `$s1 = "mk.ps1"`
-* `$s2 = "mk.exe"`
-* `$s3 = "v2.0.50727"`
+**Completed rule strings:**
 
----
+- `$s1 = "mk.ps1"`
+- `$s2 = "mk.exe"`
+- `$s3 = "v2.0.50727"`
 
-## 5. TryHackMe Fragestellungen & Antworten
+## 5. TryHackMe questions and answers
 
-| Fragestellung | Antwort |
-| :--- | :--- |
-| Disk-Aktivität ohne zugehörigen Prozess (Process Hacker 2) | `No process` |
-| Welches LOKI-Modul läuft direkt nach `Init`? | `WMIScan` |
-| Wie heißt der EventFilter in Bezug auf die 2. Warnung? | `ProcessStartTrigger` |
-| Wie lautet der Klassenname für die 4. Warnung? | `__FilterToConsumerBinding` |
-| Welcher binäre Alarm hat `4d5a90000300000004000000ffff0000b8000000` als `FIRST_BYTES`? | `nbtscan.exe` |
-| Wie lautet den Ergebnissen zufolge die Beschreibung für Grund 1? | `Known Bad / Dual use classics` |
-| Welcher binäre Alarm ist als APT Cloaked markiert? | `p.exe` |
-| Was sind die Matches? (`str1, str2`) | `psexesvc.exe, Sysinternals PsExec` |
-| Welcher binäre Alarm ist mit `somethingwindows.dmp` in `C:\TMP` verknüpft? | `schtasks-backdoor.ps1` |
-| Welche Binärdatei ist verschlüsselt, die einem Trojaner ähnelt? | `xCmd.exe` |
-| Vollständiger Pfad der Binärdatei, die sich als legitimer Windows-Kernprozess ausgibt? | `C:\Users\Public\svchost.exe` |
-| Vollständiger Pfadstandort für die legitime Version? | `C:\Windows\System32` |
-| Wie lautet die Beschreibung für Grund 1? | `Stuff running where it normally shouldn't` |
-| Hacktool-Datei am selben Ordnerspeicherort? | `en-US.js` |
-| Wie heißt das Yara Rule MATCH? | `CACTUSTORCH` |
-| Welche Binärdatei wurde in den Loki-Ergebnissen nicht angezeigt? | `mim.exe` |
-| Welche 3 Zeichenfolgen vervollständigen die YAR-Regeldatei? | `mk.ps1, mk.exe, v2.0.50727` |
+| Question | Answer |
+| --- | --- |
+| Disk activity without an associated process (Process Hacker 2) | `No process` |
+| Which LOKI module runs immediately after `Init`? | `WMIScan` |
+| What is the EventFilter name associated with the second warning? | `ProcessStartTrigger` |
+| What is the class name associated with the fourth warning? | `__FilterToConsumerBinding` |
+| Which binary alert has `4d5a90000300000004000000ffff0000b8000000` as its `FIRST_BYTES`? | `nbtscan.exe` |
+| What is the description of reason 1 in the results? | `Known Bad / Dual use classics` |
+| Which binary alert is marked as APT Cloaked? | `p.exe` |
+| What are the matches (`str1, str2`)? | `psexesvc.exe, Sysinternals PsExec` |
+| Which binary alert is associated with `somethingwindows.dmp` in `C:\TMP`? | `schtasks-backdoor.ps1` |
+| Which encrypted binary resembles a Trojan? | `xCmd.exe` |
+| What is the full path of the binary masquerading as a legitimate Windows system process? | `C:\Users\Public\svchost.exe` |
+| What is the full path to the legitimate version? | `C:\Windows\System32` |
+| What is the description of reason 1? | `Stuff running where it normally shouldn't` |
+| Which hacktool file is in the same folder? | `en-US.js` |
+| What is the YARA rule match? | `CACTUSTORCH` |
+| Which binary was absent from the LOKI results? | `mim.exe` |
+| Which three strings complete the YARA rule file? | `mk.ps1, mk.exe, v2.0.50727` |

@@ -1,6 +1,8 @@
-# Kaizen
+# TakeOver — Kaizen
 
-## What Worked
+[← Case study](README.md) · [TryHackMe studies](../../README.md) · [Portfolio](../../../../README.md)
+
+## What worked
 
 The following decisions improved the outcome under constrained conditions:
 
@@ -11,9 +13,7 @@ The following decisions improved the outcome under constrained conditions:
 
 These elements reduced guesswork and increased the quality of the analysis path.
 
----
-
-## What Can Be Improved
+## What can be improved
 
 The process can be made more efficient in future runs through earlier structure and faster comparison.
 
@@ -26,9 +26,7 @@ Areas for improvement:
 The goal is not more volume.  
 The goal is earlier signal recognition.
 
----
-
-## Core Insight
+## Core insight
 
 A shared response does not imply a shared meaning.
 
@@ -40,9 +38,7 @@ same response ≠ same meaning
 deviation = signal
 ```
 
----
-
-## Operational Transfer
+## Operational transfer
 
 This learning is transferable beyond the lab context.
 
@@ -56,9 +52,7 @@ Applicable to:
 The reusable principle is simple:
 When enumeration volume is limited, response interpretation becomes more important.
 
----
-
-## Process Improvement
+## Process improvement
 
 For future engagements, the workflow should be refined in the following order:
 

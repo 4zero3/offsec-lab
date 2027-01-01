@@ -10,7 +10,7 @@ A shorter review time is an observation. It could reflect experience, a clearer 
 
 An exploratory follow-up analysis found a difference between task-relevant and unrelated messages under high workload. That result concerns the specific email task. The study did not test payment approvals, measure the Verification Bands or establish that a busy reviewer will skip a check.
 
-## How I apply that distinction
+## How i apply that distinction
 
 | Concept | Information available in a workflow review | Limit |
 | --- | --- | --- |

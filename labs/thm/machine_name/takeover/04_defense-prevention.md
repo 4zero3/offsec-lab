@@ -1,6 +1,6 @@
-# Defense — prevention
+# TakeOver — defense: prevention
 
-[← Case study](README.md) · [TryHackMe studies](../../README.md)
+[← Case study](README.md) · [TryHackMe studies](../../README.md) · [Portfolio](../../../../README.md)
 
 ## Objective
 
@@ -8,9 +8,7 @@ The objective of this chapter is to reduce unnecessary exposure before it become
 
 The focus is not on detection after the fact, but on preventing hidden or weakly separated services from being reachable, inferable, or indirectly disclosed through supporting infrastructure.
 
----
-
-## Prevention Logic
+## Prevention logic
 
 The findings from this case show that exposure did not depend on a single failure.
 
@@ -22,9 +20,7 @@ It emerged from the combination of:
 
 Prevention therefore requires reducing both direct exposure and indirect disclosure.
 
----
-
-## Preventive Measures
+## Preventive measures
 
 The following measures reduce the likelihood of similar exposure:
 
@@ -38,9 +34,7 @@ The following measures reduce the likelihood of similar exposure:
 These controls do not eliminate reconnaissance itself.  
 They reduce the amount of meaningful structure that reconnaissance can recover.
 
----
-
-## Certificate Hygiene
+## Certificate hygiene
 
 Certificates should be treated as part of the exposed surface, not as a passive implementation detail.
 
@@ -53,9 +47,7 @@ For that reason:
 
 A certificate should confirm intended reachability, not reveal forgotten structure.
 
----
-
-## Service Separation
+## Service separation
 
 Sensitive services should not be grouped carelessly behind the same externally reachable web context.
 
@@ -67,9 +59,7 @@ Where possible, the following separation should be enforced:
 
 The goal is not only segmentation in theory, but smaller disclosure radius in practice.
 
----
-
-## Preventive Outcome
+## Preventive outcome
 
 If these controls are applied consistently, the attack surface becomes harder to reconstruct from limited reconnaissance data.
 

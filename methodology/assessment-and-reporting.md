@@ -1,6 +1,6 @@
-# Assessment & reporting approach
+# Assessment and reporting approach
 
-[← Portfolio](../README.md)
+[← Methodology](README_operational_logic.md) · [Portfolio](../README.md)
 
 A result is useful when another person can understand its evidence, scope, limitations and the decision it supports.
 
@@ -31,4 +31,3 @@ Training notes are not client evidence. Proposed validation is not a completed r
 ## Publication boundary
 
 Public case summaries omit sensitive identifiers, credentials, lab answers and operational attack procedures. Separate private working material from public evidence and publish only content suitable for the agreed scope.
-

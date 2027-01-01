@@ -24,14 +24,16 @@ Profile and annual recap snapshot, 30 December 2026. These are platform achievem
 | --- | --- |
 | [Linux security assessment](reports/linux-security-assessment.md) | Access control, credential hygiene, risk reasoning and remediation |
 | [IIS configuration review](reports/iis-configuration-review.md) | Web exposure, service identity and evidence-based conclusions |
-| [SOC L1 Alert Reporting](labs/thm/machine_name/soc_l1_alert_reporting/README.md) | Evidence, incident timelines and escalation |
-| [SOC Workbooks and Lookups](labs/thm/machine_name/soc_workbooks_and_lookups.md/README.md) | Consistent triage and analytical workflows |
+| [SOC L1 alert reporting](labs/thm/machine_name/soc_l1_alert_reporting/README.md) | Evidence, incident timelines and escalation |
+| [SOC workbooks and lookups](labs/thm/machine_name/soc_workbooks_and_lookups.md/README.md) | Consistent triage and analytical workflows |
 | [The Greenholt Phish](labs/thm/machine_name/greenholt_phish/README.md) | Email forensics, SOC triage and methodological efficiency |
-| [Detection Principles](methodology/defense/00_detection_principles.md) | Telemetry, correlation and detection limitations |
+| [OhSINT](labs/thm/machine_name/ohsint/README.md) | Passive OSINT, source evaluation and information disclosure risks |
+| [Windows endpoint triage — LOKI and YARA](labs/thm/machine_name/windows_endpoint_triage_loki_yara/README.md) | Endpoint triage, IOC analysis and detection engineering |
+| [Detection principles](methodology/defense/00_detection_principles.md) | Telemetry, correlation and detection limitations |
 
 The two assessment reports are training case summaries. They explain observations, security implications and recommended controls without publishing credentials, lab solutions or attack procedures.
 
-## Human Factors & Decision Architecture
+## Human factors and decision architecture
 
 **Who can put a payment on hold when everyone is waiting for it to clear?** In a fictional quarter-end review, I follow a payment across a shift handover. The case shows how I separate a gap in the approval record from a conclusion about the person handling it.
 
@@ -93,4 +95,3 @@ The two assessment reports are training case summaries. They explain observation
 ## Scope and integrity
 
 All practical work is intended for authorized environments. This portfolio represents training and self-directed development alongside an IT operations background. It does not claim independent client engagements or unverified certifications. Private operational tooling, confidential data and credentials are excluded from new portfolio material.
-

@@ -1,4 +1,6 @@
-# Theory – Recon Foundations & Variants
+# TakeOver — reconnaissance theory
+
+[← Case study](README.md) · [TryHackMe studies](../../README.md) · [Portfolio](../../../../README.md)
 
 ## Objective
 
@@ -12,8 +14,6 @@ The focus is not on tools as an end in themselves, but on the mechanisms that ma
 
 This chapter therefore does not document execution itself.  
 It defines the reasoning model on which `02_praxis.md` depends.
-
----
 
 ## Scope
 
@@ -29,8 +29,6 @@ Four conditions matter here:
 The consequence is direct:  
 Before any meaningful enumeration starts, it must first be understood how name resolution, host selection, and response behavior interact.
 
----
-
 ## Meaning of `MACHINE_IP`
 
 `MACHINE_IP` is a placeholder for the actual IP address assigned to the target machine in the lab.
@@ -44,9 +42,7 @@ For real execution, the rule is simple:
 This placeholder is therefore not cosmetic.  
 It is part of reproducibility.
 
----
-
-## DNS Resolution
+## DNS resolution
 
 DNS determines where traffic is sent.
 
@@ -80,8 +76,6 @@ DNS therefore continues to function for other names.
 For the later analysis, the critical point is not **where** name resolution comes from,  
 but that `futurevera.thm` resolves deterministically to the correct target IP on the attacking system.
 
----
-
 ## Why name resolution is more than connectivity here
 
 The local host mapping does more than solve a connection problem.  
@@ -99,9 +93,7 @@ Which application is returned may therefore depend not only on the destination I
 
 That is why name resolution becomes a prerequisite for virtual host analysis.
 
----
-
-## HTTP Routing and Virtual Hosts
+## HTTP routing and virtual hosts
 
 A single web server can expose multiple applications behind the same IP address.
 
@@ -119,8 +111,6 @@ DNS discovery asks whether a name resolves officially.
 VHost discovery asks whether the web server behaves differently when a specific hostname is supplied.
 
 A host can therefore be relevant at the application layer even if it does not resolve publicly in DNS.
-
----
 
 ## Signal, not status code
 
@@ -141,9 +131,7 @@ What should be compared includes:
 Not every response is a signal.  
 A signal exists only where observable deviation appears.
 
----
-
-## Execution Variants
+## Execution variants
 
 This reconnaissance model can be applied in several ways.
 
@@ -191,8 +179,6 @@ As a result, certificate analysis can:
 
 This method is especially valuable when HTTP-level signals are limited but a valid HTTPS entry point already exists.
 
----
-
 ## Meaning of `XXXX`
 
 `XXXX` marks a redacted or instance-specific component of a discovered hostname in the documentation.
@@ -213,9 +199,7 @@ For reproduction, the rule is therefore clear:
 `XXXX` is not a guessing placeholder.  
 It is an abstracted reference to a concrete value that was actually extracted.
 
----
-
-## Certificate-Driven Discovery
+## Certificate-driven discovery
 
 Certificates are not a side detail in this model.
 
@@ -230,9 +214,7 @@ This creates a second information channel alongside classic enumeration:
 
 Only the combination of both turns an assumption into a reliable analysis path.
 
----
-
-## Theoretical Core
+## Theoretical core
 
 This chapter is built on four assumptions:
 
@@ -245,9 +227,7 @@ The consequence is direct:
 Reconnaissance in this scenario is not blind guessing of names.  
 It is the controlled comparison of technical reactions to deliberately varied requests.
 
----
-
-## Transition to Practice
+## Transition to practice
 
 The practical phase starts exactly here.
 

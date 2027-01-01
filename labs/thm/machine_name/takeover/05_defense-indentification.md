@@ -1,6 +1,6 @@
-# Defense — identification
+# TakeOver — defense: identification
 
-[← Case study](README.md) · [TryHackMe studies](../../README.md)
+[← Case study](README.md) · [TryHackMe studies](../../README.md) · [Portfolio](../../../../README.md)
 
 ## Objective
 
@@ -8,9 +8,7 @@ The objective of this chapter is to identify unintended exposure before it becom
 
 The focus is not on blocking access directly, but on detecting structural drift between intended infrastructure and externally visible reality.
 
----
-
-## Identification Logic
+## Identification logic
 
 The findings from this case show that relevant exposure may remain invisible at the application level while still being inferable through surrounding technical artifacts.
 
@@ -24,9 +22,7 @@ It must correlate:
 
 The defensive task is therefore to detect when visible infrastructure reveals more than it is supposed to reveal.
 
----
-
-## Detection Measures
+## Detection measures
 
 The following measures improve early identification of this type of exposure:
 
@@ -39,9 +35,7 @@ The following measures improve early identification of this type of exposure:
 
 These controls help detect disclosure paths that may not be obvious through application behavior alone.
 
----
-
-## Certificate Visibility
+## Certificate visibility
 
 Certificates should be treated as an observable data source for exposure analysis.
 
@@ -57,9 +51,7 @@ For this reason:
 The question is not only whether a certificate is valid.  
 The question is whether it reveals too much.
 
----
-
-## Inventory Correlation
+## Inventory correlation
 
 Asset inventory is only useful if it is continuously compared with what infrastructure actually exposes.
 
@@ -72,9 +64,7 @@ A hostname should be reviewed when it appears in one of the following places wit
 
 This makes unknown names detectable as configuration drift rather than waiting for them to become findings during external testing.
 
----
-
-## Identification Outcome
+## Identification outcome
 
 If these controls are applied consistently, hidden or weakly governed hostnames become detectable much earlier in the lifecycle.
 

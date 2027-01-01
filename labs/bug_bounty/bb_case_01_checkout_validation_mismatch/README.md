@@ -1,4 +1,6 @@
-# Address Consistency Failure (Real Scenario_bug_bounty)
+# Address consistency failure — bug bounty case
+
+[← Labs](../../README.md) · [Portfolio](../../../README.md)
 
 ## Context
 
@@ -10,9 +12,7 @@ Narrow question:
 
 Answer: no.
 
----
-
-## Core Finding
+## Core finding
 
 Contradictory address state was:
 
@@ -24,8 +24,6 @@ Contradictory address state was:
 
 **introduced → accepted → propagated → persisted**
 
----
-
 ## Structure
 
 - `01_scope.md` → target surface, question, constraints
@@ -36,24 +34,18 @@ Contradictory address state was:
 - `06_defense-improvement.md` → prevention
 - `07_kaizen.md` → operator lesson
 
----
-
-## Central Pivot
+## Central pivot
 
 Decisive transition: contradictory state moved from local form anomaly → accepted workflow state.
 
 Preview, completion, persistence then evaluated against backend-accepted state.
 
----
-
-## Evidence Logic
+## Evidence logic
 
 **UI signal** → **workflow propagation** → **persistence**
 
 Full chain makes the case report-worthy.
 
----
-
-## Key Lesson
+## Key lesson
 
 > Contradictory state survived workflow transitions → became stored business data.

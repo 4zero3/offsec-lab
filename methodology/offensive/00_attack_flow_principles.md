@@ -1,12 +1,12 @@
-# Offensive: Attack Flow Principles
+# Offensive security — attack flow principles
+
+[← Methodology](../README_operational_logic.md) · [Portfolio](../../README.md)
 
 This chapter defines offensive work not as a collection of isolated exploits, but as a controlled sequence of state transitions.  
 An attack is not a list of tools, but a chain of decisions under uncertainty.
 
 This chapter comes before `01_enumeration_principles.md`, `02_attack_chain_logic.md`, `03_privilege_escalation_logic.md` and `04_post_exploitation_decisions.md`.  
 It defines the reasoning model by which offensive operations are initiated, advanced, interrupted and reassessed.
-
----
 
 ## 1. Attack is flow, not isolated action
 
@@ -18,8 +18,6 @@ A shell is not yet success.
 Privilege escalation is not yet an end state.
 
 Each step matters only insofar as it opens the next possible state.
-
----
 
 ## 2. Enumeration precedes impact
 
@@ -35,8 +33,6 @@ Enumeration provides:
 
 Enumeration is therefore not a preface to attack.  
 It is the first operational core step.
-
----
 
 ## 3. Attack means building paths, not collecting hits
 
@@ -56,8 +52,6 @@ The real question is not:
 It is:
 “Which path through the system becomes possible because of it?”
 
----
-
 ## 4. Every step must generate a follow-up question
 
 An offensive operation remains stable only when every finding is translated into an operational follow-up question.
@@ -69,8 +63,6 @@ Examples:
 
 If a finding produces no follow-up question, it is usually only technical noise.  
 Attack flow is driven by continuation value.
-
----
 
 ## 5. Privilege escalation is transition, not conclusion
 
@@ -87,8 +79,6 @@ To:
 
 That is why privilege escalation belongs inside the same flow, not as an isolated specialty.
 
----
-
 ## 6. Good offensive methodology recognises breakpoints
 
 Not every chain should be continued.  
@@ -102,8 +92,6 @@ Attack methodology therefore requires not only forward logic, but break logic:
 
 Discipline is visible not only in persistence, but in controlled abandonment.
 
----
-
 ## 7. Success is only useful when reproducible
 
 An attack step without clean reasoning and documentation remains luck.  
@@ -112,9 +100,7 @@ Only when a path can be documented as a traceable decision sequence does it beco
 For that reason, offensive methodology does not end at access.  
 It ends only where the path can be explained, repeated and defensively translated.
 
----
-
-## Key Principle
+## Key principle
 
 An attack is not an event, but a flow of connected state transitions.  
 The central element is not the isolated exploit, but the logic by which observation becomes access, access becomes control, and control becomes effect.

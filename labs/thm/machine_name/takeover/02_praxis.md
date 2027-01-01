@@ -1,6 +1,8 @@
-# Praxis – Recon Execution (Real Scenario_thm)
+# TakeOver — lab observations
 
-## Initial Situation
+[← Case study](README.md) · [TryHackMe studies](../../README.md) · [Portfolio](../../../../README.md)
+
+## Initial situation
 
 **Target:** `futurevera.thm`
 
@@ -23,9 +25,7 @@ Before execution, replace `MACHINE_IP` with the real target IP if required.
 It is used here intentionally to avoid hardcoding or disclosing the full value in the write-up.  
 During the actual attack path, this segment must be taken exactly as observed in the certificate output.
 
----
-
-## Step 1 – Local DNS Baseline
+## Step 1 — local DNS baseline
 
 Before any HTTP-based interaction, the domain must resolve locally.
 
@@ -39,9 +39,7 @@ echo "MACHINE_IP futurevera.thm" | sudo tee -a /etc/hosts
 
 > Without this step, all further actions fail at name resolution.
 
----
-
-## Step 2 – Adapting to Constraints
+## Step 2 — adapting to constraints
 
 A full-scale enumeration using large wordlists (e.g. SecLists) was not possible.
 Instead of treating this as a blocker, the approach was reduced to a controlled heuristic method.
@@ -51,9 +49,7 @@ Instead of treating this as a blocker, the approach was reduced to a controlled 
 - Establish observable behavior
 - Enable comparison
 
----
-
-## Step 3 – Manual Candidate List (Heuristic Enumeration)
+## Step 3 — manual candidate list (heuristic enumeration)
 
 A small, manually defined list of common subdomain patterns was created:
 
@@ -69,12 +65,12 @@ api
 staging
 ```
 
-### Why These Names
+### Why these names
 
 These are not random guesses. They are derived from common real-world infrastructure patterns:
 
 | Candidate | Rationale |
-|-----------|-----------|
+| --- | --- |
 | `www` | Default web entrypoint |
 | `dev`, `test`, `staging` | Development environments often exposed unintentionally |
 | `admin`, `portal` | Internal or administrative interfaces |
@@ -83,7 +79,7 @@ These are not random guesses. They are derived from common real-world infrastruc
 
 > Organizations tend to reuse predictable naming conventions across environments.
 
-### Technical Principle
+### Technical principle
 
 This step does **NOT** rely on DNS resolution. It relies on **HTTP routing behavior**:
 - All requests are sent to the same IP
@@ -100,14 +96,14 @@ The goal is **NOT** full discovery. The goal is:
 
 This step creates the **first signal layer** for further analysis.
 
-### Expected Outcome
+### Expected outcome
 
 One of two situations:
 
 1. **All responses behave identically** → indicates generic fallback behavior
 2. **One or more responses differ** in size, structure, or response pattern → indicates a **valid VHost candidate**
 
-### Decision Logic
+### Decision logic
 
 Relevance is determined by **deviation** — not by:
 - Status code alone
@@ -116,9 +112,7 @@ Relevance is determined by **deviation** — not by:
 But by:
 - Observable difference compared to baseline
 
----
-
-## Step 4 – VHost Enumeration
+## Step 4 — VHost enumeration
 
 ```bash
 ffuf -u https://MACHINE_IP \
@@ -130,9 +124,7 @@ ffuf -u https://MACHINE_IP \
 
 **Conclusion:** Status code alone is **not** a reliable signal.
 
----
-
-## Step 5 – Behavioral Analysis (Critical Step)
+## Step 5 — behavioral analysis (critical step)
 
 Responses were compared based on observable characteristics:
 - Response size
@@ -142,9 +134,7 @@ Responses were compared based on observable characteristics:
 
 **Interpretation:** `blog` is not part of the generic fallback behavior.
 
----
-
-## Step 6 – Validation of Candidate
+## Step 6 — validation of candidate
 
 ```bash
 echo "MACHINE_IP blog.futurevera.thm" | sudo tee -a /etc/hosts
@@ -156,9 +146,7 @@ echo "MACHINE_IP blog.futurevera.thm" | sudo tee -a /etc/hosts
 
 > At this point: A valid VHost entry point exists.
 
----
-
-## Step 7 – TLS Certificate Analysis
+## Step 7 — TLS certificate analysis
 
 ```bash
 openssl s_client -connect blog.futurevera.thm:443 </dev/null 2>/dev/null \
@@ -172,7 +160,7 @@ DNS:support.futurevera.thm
 DNS:secrethelpdeskXXXX.support.futurevera.thm
 ```
 
-### Why This Works
+### Why this works
 
 During the TLS handshake:
 - The server presents its certificate
@@ -181,7 +169,7 @@ During the TLS handshake:
 
 > This is not guessing. This is **extracting configuration data**.
 
-### Why This Step Only Works Now
+### Why this step only works now
 
 Earlier attempts failed because:
 - No valid VHost context existed
@@ -190,9 +178,7 @@ Earlier attempts failed because:
 
 Now: **valid VHost → correct certificate → usable data**
 
----
-
-## Step 8 – Final Verification
+## Step 8 — final verification
 
 ```bash
 echo "MACHINE_IP secrethelpdeskXXXX.support.futurevera.thm" | sudo tee -a /etc/hosts
@@ -200,9 +186,7 @@ echo "MACHINE_IP secrethelpdeskXXXX.support.futurevera.thm" | sudo tee -a /etc/h
 
 **Browser access:** Hidden application is served — **flag is visible.**
 
----
-
-## Final Analysis Path
+## Final analysis path
 
 ```
 constrained environment
@@ -215,9 +199,7 @@ constrained environment
               → access achieved
 ```
 
----
-
-## Core Insight
+## Core insight
 
 Enumeration alone did not reveal the target.
 
@@ -225,9 +207,7 @@ The decisive factor was:
 
 > **Response deviation → Certificate analysis → Hidden host discovery**
 
----
-
-## Key Learning
+## Key learning
 
 > Same status code does **NOT** mean same behavior.
 > Only **deviation** creates signal.

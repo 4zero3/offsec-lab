@@ -1,6 +1,8 @@
-# Results
+# TakeOver — results
 
-## Validated Hostnames
+[← Case study](README.md) · [TryHackMe studies](../../README.md) · [Portfolio](../../../../README.md)
+
+## Validated hostnames
 
 The following hostnames were validated during the reconnaissance process:
 
@@ -11,17 +13,13 @@ The following hostnames were validated during the reconnaissance process:
 These hostnames did not emerge from a single enumeration step.  
 They were identified across different stages of analysis and confirmed through direct technical validation.
 
----
-
-## Key Finding
+## Key finding
 
 A relevant part of the exposed attack surface was not discoverable through initial wordlist-based enumeration alone.
 
 It became visible only after a valid response deviation was identified and the corresponding TLS certificate was inspected.
 
----
-
-## Confirmed Technical Findings
+## Confirmed technical findings
 
 The following conditions were confirmed during execution:
 
@@ -33,9 +31,7 @@ The following conditions were confirmed during execution:
 
 These findings show that visibility at the HTTP layer was incomplete without secondary analysis.
 
----
-
-## Signal Evaluation
+## Signal evaluation
 
 Not all observed signals had the same evidential value.
 
@@ -46,9 +42,7 @@ Not all observed signals had the same evidential value.
 
 The decisive factor was not that responses existed, but that one response deviated in a meaningful way.
 
----
-
-## Analytical Outcome
+## Analytical outcome
 
 The breakthrough did not come from enumeration volume alone.
 
@@ -62,9 +56,7 @@ It came from a chained interpretation model:
 
 This changed the process from heuristic probing into evidence-based discovery.
 
----
-
-## Result Significance
+## Result significance
 
 Enumeration alone was insufficient to reveal the full structure of the exposed application surface.
 

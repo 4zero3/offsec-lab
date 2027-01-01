@@ -1,6 +1,6 @@
 # SOC investigation playbook — The Greenholt Phish
 
-[← Case study & retrospective](README.md) · [TryHackMe studies](../../README.md)
+[← Case study](README.md) · [TryHackMe studies](../../README.md) · [Portfolio](../../../../README.md)
 
 **Pre-assessment · Planning · Evidence validation**
 

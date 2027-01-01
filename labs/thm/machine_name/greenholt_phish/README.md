@@ -1,4 +1,4 @@
-# The Greenholt Phish — investigation & retrospective
+# The Greenholt Phish — investigation and retrospective
 
 [← TryHackMe studies](../../README.md) · [Portfolio](../../../../README.md) · [Investigation playbook](playbook.md)
 
