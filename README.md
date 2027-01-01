@@ -12,11 +12,13 @@ This portfolio documents my practical learning, technical analysis and the contr
 
 ## Practical security training
 
-| TryHackMe ranking | Rooms completed in 2026 | Longest learning streak | Highest league |
-| :---: | :---: | :---: | :---: |
-| **Top 2%** | **126** | **104 days** | **Platinum** |
+| TryHackMe ranking | Rooms completed | Longest learning streak | Highest league | Capability score |
+| :---: | :---: | :---: | :---: | :---: |
+| **Top 1%** | **234** | **106 days** | **Platinum** | **62** |
 
-Profile and annual recap snapshot, 30 December 2026. These are platform achievements, not professional certifications or client engagements.
+**Level 13 · LEGEND** — 23,122 tasks completed · 30 badges.
+
+Profile snapshot, 1 January 2027. These are platform achievements, not professional certifications or client engagements.
 
 ## Selected work
 
